@@ -701,6 +701,66 @@
     return combined;
   }
 
+  function toWaNumber(raw) {
+    var digits = String(raw == null ? '' : raw).replace(/\D/g, '');
+    if (!digits) return '';
+    if (digits.indexOf('62') === 0) return digits;
+    if (digits.indexOf('0') === 0) return '62' + digits.slice(1);
+    if (digits.indexOf('8') === 0) return '62' + digits;
+    return digits;
+  }
+
+  function renderTemplate(template, name, link) {
+    return String(template == null ? '' : template)
+      .split('{NAMA}').join(String(name == null ? '' : name))
+      .split('{LINK}').join(String(link == null ? '' : link));
+  }
+
+  function parseBulkGuests(text) {
+    var rows = [];
+    String(text == null ? '' : text).split('\n').forEach(function (line) {
+      var trimmed = line.trim();
+      if (!trimmed) return;
+      var parts = trimmed.split('|');
+      var name = (parts[0] || '').trim();
+      if (!name) return;
+      rows.push({ name: name.slice(0, 40), phone: (parts[1] || '').trim().slice(0, 25) });
+    });
+    return rows;
+  }
+
+  function defaultBroadcastTemplate(config) {
+    var c = config || {};
+    var bride = (c.couple && c.couple.bride && c.couple.bride.short) || 'Renata';
+    var groom = (c.couple && c.couple.groom && c.couple.groom.short) || 'Rahmad';
+    var dateLine = '';
+    var iso = c.meta && c.meta.premiereDate;
+    if (typeof iso === 'string') {
+      var m = iso.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (m) dateLine = m[3] + ' . ' + m[2] + ' . ' + m[1];
+    }
+    if (!dateLine && c.meta && c.meta.premiereLabel) dateLine = String(c.meta.premiereLabel);
+    return [
+      'Assalamualaikum Wr. Wb.',
+      '',
+      'Kepada Yth. Bapak/Ibu/Saudara/i ',
+      '*{NAMA}*',
+      '',
+      'Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:',
+      '',
+      '*' + bride + ' & ' + groom + '*',
+      dateLine,
+      '',
+      'Berikut link undangan kami, untuk info lengkap dan detail acara bisa kunjungi : ',
+      '{LINK}',
+      '',
+      'Kehadiran serta doa restu dari Bapak/Ibu/Saudara/i merupakan suatu kebahagiaan bagi kami.',
+      'Atas perhatiannya kami ucapkan terimakasih.',
+      '',
+      'Wassalamualaikum Warahmatullahi Wabarakatuh'
+    ].join('\n');
+  }
+
   return {
     SAVE_KEY: SAVE_KEY, MAX_HEARTS: MAX_HEARTS, createProgress: createProgress,
     validateProgress: validateProgress, completeChapter: completeChapter, advanceChapter: advanceChapter,
@@ -708,6 +768,7 @@
     PROGRESS_VERSION: PROGRESS_VERSION, PHASES: PHASES.slice(), CHAPTER_START_PHASES: CHAPTER_START_PHASES.slice(),
     MIN_CHAPTER: MIN_CHAPTER, MAX_CHAPTER: MAX_CHAPTER, CHAPTER_COUNT: 6,
     BUS_CONFIG: BUS_CONFIG, FERRY_CONFIG: FERRY_CONFIG, isValidPhase: validPhase, sanitizeBusSnapshot: sanitizeBusSnapshot, sanitizeFerrySnapshot: sanitizeFerrySnapshot,
-    buildRsvpDoc: buildRsvpDoc, mergeWishes: mergeWishes
+    buildRsvpDoc: buildRsvpDoc, mergeWishes: mergeWishes,
+    toWaNumber: toWaNumber, renderTemplate: renderTemplate, parseBulkGuests: parseBulkGuests, defaultBroadcastTemplate: defaultBroadcastTemplate
   };
 });

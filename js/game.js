@@ -669,6 +669,7 @@
       this.setPageInert(true);
       this.drawInvitationArt(false);
       this.applyWeddingConfig();
+      this.applyGuestParam();
       this.renderInvitationContent();
       window.requestAnimationFrame(() => this.invitation.querySelector('#invitation-open')?.focus({ preventScroll: true }));
     }
@@ -993,6 +994,23 @@
       };
       this.renderInvitationEvents(config.events, sections);
       this.renderInvitationGift(config.gift, config.rsvp, sections, ui.buttons);
+    }
+
+    applyGuestParam() {
+      let guest = '';
+      try {
+        guest = (new URLSearchParams(window.location.search).get('to') || '').trim().slice(0, 40);
+      } catch (error) {
+        guest = '';
+      }
+      if (!guest) return;
+      const greeting = document.getElementById('invitation-guest');
+      if (greeting) {
+        greeting.textContent = `Kepada Yth. ${guest}`;
+        greeting.hidden = false;
+      }
+      const nameInput = document.getElementById('rsvp-name');
+      if (nameInput && !nameInput.value) nameInput.value = guest;
     }
 
     renderInvitationEvents(events, sections) {

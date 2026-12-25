@@ -97,6 +97,13 @@ Satu skala radius: 8px untuk panel, tombol, bubble, dan kartu. Avatar pixel art 
 - Kapal: runner tiga jalur di laut, terinspirasi Subway Surfers. Kapal maju otomatis, ←→ memindah jalur, batu/pulau kecil bergerak dari atas ke bawah, dan hati menjadi bonus. Menjelang ujung rute, pulau dan dermaga muncul dari ujung atas, lalu kapal bersandar berdasarkan jarak, bukan jumlah hati.
 - Ending: dua karakter dan kucing, rangkuman perjalanan, album dan kartu kenangan yang bisa diunduh.
 
+## Broadcast Panel
+- Halaman admin terpisah `broadcast.html` (tidak ditautkan dari undangan tamu), memakai token yang sama: kartu putih ber-border forest, aksen rose, judul font pixel, latar gradien krem–rose.
+- Tiga kartu: **Buat Pesan Tamu** (nama + WA + link personal + template `{NAMA}`/`{LINK}` + preview + aksi simpan/salin/kirim), **Tambah Banyak Tamu** (format `Nama | Nomor` per baris), **Daftar Tamu** (chip hitung, Kirim WA/Salin/Ubah/Hapus, Ekspor CSV).
+- Logika murni di `game-logic.js` (`toWaNumber`, `renderTemplate`, `parseBulkGuests`, `defaultBroadcastTemplate`) agar teruji unit; `broadcast.js` hanya UI + `localStorage`.
+- Personalisasi `?to=`: `index.html` membaca parameter, menampilkan sapaan “Kepada Yth. …” pada sampul undangan (maks 40 karakter, dirender `textContent`) dan mengisi awal nama RSVP.
+- Kontras: tombol WA latar `#25D366` + teks `#0B2E1A` (≈9:1); semua target sentuh ≥44px.
+
 ## Image Style
 - Semua background, sprite, potret, dan properti adalah pixel art orisinal.
 - Dunia canvas: 640 × 360 piksel, ditampilkan tanpa blur dengan image-rendering: pixelated.

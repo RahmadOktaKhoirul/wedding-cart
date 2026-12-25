@@ -48,6 +48,18 @@ try {
   assert.deepEqual(errors, []);
   assert.deepEqual(externalRequests, []);
 
+  // broadcast.html ikut ter-build dan bisa dibuka langsung via file://
+  const broadcastFile = resolve(root, 'dist/broadcast.html');
+  assert.ok(existsSync(broadcastFile), 'broadcast.html ikut ter-build ke dist');
+  const bcPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const bcErrors = [];
+  bcPage.on('pageerror', error => bcErrors.push(error.message));
+  await bcPage.goto(pathToFileURL(broadcastFile).href, { waitUntil: 'load' });
+  await bcPage.waitForFunction(() => window.GameLogic && document.getElementById('bc-template'));
+  assert.ok((await bcPage.locator('#bc-template').inputValue()).length > 100, 'Template broadcast termuat dari config');
+  assert.deepEqual(bcErrors, []);
+  await bcPage.close();
+
   // Uji deploy subpath (mirip GitHub Pages): dist disajikan di /preview/
   const distRoot = resolve(root, 'dist');
   subServer = createServer((req, res) => {
@@ -81,6 +93,9 @@ try {
   await subPage.locator('[data-action="invitation-skip"]').click();
   await subPage.locator('#invitation-overlay').waitFor({ state: 'hidden' });
   assert.match(await subPage.locator('h1').textContent(), /Dari layar/);
+  const bcResponse = await subPage.goto(`${subBase}broadcast.html`, { waitUntil: 'load' });
+  assert.equal(bcResponse.status(), 200);
+  await subPage.waitForFunction(() => window.GameLogic && document.getElementById('bc-template'));
   assert.deepEqual(subProblems, [], `Masalah deploy subpath: ${subProblems.join(', ')}`);
   await subPage.close();
   subServer.close();

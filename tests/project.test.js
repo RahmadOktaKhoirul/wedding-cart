@@ -100,10 +100,12 @@ test('server lokal menyajikan game, aset, serta menolak method dan file di luar 
 
 test('referensi file relatif dan cocok huruf besar-kecil untuk hosting Linux', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const broadcast = fs.readFileSync(path.join(root, 'broadcast.html'), 'utf8');
   const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
   const config = fs.readFileSync(path.join(root, 'config.js'), 'utf8');
   const refs = [
     ...[...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(match => match[1]),
+    ...[...broadcast.matchAll(/(?:src|href)="([^"]+)"/g)].map(match => match[1]),
     ...[...css.matchAll(/url\(['"]?([^'")]+)['"]?\)/g)].map(match => match[1]),
   ].filter(value => !/^(?:#|https?:|data:|mailto:)/.test(value));
   refs.forEach(value => {

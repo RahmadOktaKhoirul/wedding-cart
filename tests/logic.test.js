@@ -151,3 +151,44 @@ test('mergeWishes menggabungkan database dan lokal tanpa duplikat', () => {
   assert.deepEqual(merged.map(w => w.name), ['B', 'C', 'A']);
   assert.equal(merged.filter(w => w.name === 'B').length, 1);
 });
+
+test('toWaNumber menormalkan nomor WhatsApp Indonesia ke format 62', () => {
+  assert.equal(Logic.toWaNumber('081234567890'), '6281234567890');
+  assert.equal(Logic.toWaNumber('81234567890'), '6281234567890');
+  assert.equal(Logic.toWaNumber('6281234567890'), '6281234567890');
+  assert.equal(Logic.toWaNumber('0812-3456-7890'), '6281234567890');
+  assert.equal(Logic.toWaNumber(''), '');
+  assert.equal(Logic.toWaNumber('abc'), '');
+});
+
+test('renderTemplate mengganti {NAMA} dan {LINK} berulang', () => {
+  const text = 'Halo {NAMA}, buka {LINK}. Terima kasih {NAMA}!';
+  assert.equal(
+    Logic.renderTemplate(text, 'Bapak Budi', 'https://contoh.test/?to=Bapak%20Budi'),
+    'Halo Bapak Budi, buka https://contoh.test/?to=Bapak%20Budi. Terima kasih Bapak Budi!'
+  );
+});
+
+test('parseBulkGuests membaca format Nama | Nomor per baris', () => {
+  const rows = Logic.parseBulkGuests('Bapak Budi | 081234567890\n\nIbu Siti\nKeluarga Rahmat | 089876543210');
+  assert.deepEqual(rows, [
+    { name: 'Bapak Budi', phone: '081234567890' },
+    { name: 'Ibu Siti', phone: '' },
+    { name: 'Keluarga Rahmat', phone: '089876543210' },
+  ]);
+  assert.deepEqual(Logic.parseBulkGuests('   \n |0812'), []);
+});
+
+test('defaultBroadcastTemplate memakai data config dan placeholder', () => {
+  const template = Logic.defaultBroadcastTemplate({
+    couple: { bride: { short: 'Renata' }, groom: { short: 'Rahmad' } },
+    meta: { premiereDate: '2026-12-29T13:00:00+07:00' },
+  });
+  assert.match(template, /\{NAMA\}/);
+  assert.match(template, /\{LINK\}/);
+  assert.match(template, /\*Renata & Rahmad\*/);
+  assert.match(template, /29 \. 12 \. 2026/);
+  const fallback = Logic.defaultBroadcastTemplate({});
+  assert.match(fallback, /\*Renata & Rahmad\*/);
+  assert.match(fallback, /Assalamualaikum/);
+});

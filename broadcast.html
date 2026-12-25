@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2F493A">
+  <meta name="description" content="Panel admin untuk menyiapkan pesan broadcast undangan pernikahan Rahmad dan Renata.">
+  <title>Broadcast Undangan — Seberang Cerita Kita</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="js/game-logic.js" defer></script>
+  <script src="js/broadcast.js" defer></script>
+</head>
+<body class="broadcast-body">
+  <main class="broadcast-shell">
+    <header class="broadcast-header">
+      <div>
+        <p class="broadcast-eyebrow">PANEL ADMIN</p>
+        <h1>Broadcast Undangan</h1>
+      </div>
+      <a class="broadcast-back" href="index.html">← Lihat Undangan</a>
+    </header>
+
+    <section class="broadcast-card" aria-labelledby="bc-compose-title">
+      <h2 id="bc-compose-title">Buat Pesan Tamu</h2>
+
+      <div class="broadcast-grid">
+        <div class="broadcast-field">
+          <label for="bc-name">Nama Tamu *</label>
+          <input id="bc-name" type="text" maxlength="60" placeholder="Contoh: Bapak Budi Santoso" autocomplete="off">
+        </div>
+        <div class="broadcast-field">
+          <label for="bc-phone">Nomor WhatsApp (opsional)</label>
+          <input id="bc-phone" type="tel" inputmode="tel" maxlength="25" placeholder="081234567890" autocomplete="off">
+          <small class="broadcast-hint" id="bc-phone-hint">Tanpa nomor, tombol WA akan memilih kontak manual.</small>
+        </div>
+      </div>
+
+      <div class="broadcast-field">
+        <label for="bc-link">Link Undangan Personal</label>
+        <div class="broadcast-link-row">
+          <input id="bc-link" type="text" readonly>
+          <button type="button" class="broadcast-mini" id="bc-copy-link">Salin</button>
+          <a class="broadcast-mini" id="bc-open-link" href="index.html" target="_blank" rel="noopener">Buka</a>
+        </div>
+      </div>
+
+      <div class="broadcast-field">
+        <label for="bc-template">Template Pesan <span class="broadcast-label-note">(pakai {NAMA} dan {LINK})</span></label>
+        <textarea id="bc-template" rows="10" spellcheck="true"></textarea>
+        <div class="broadcast-template-bar">
+          <button type="button" class="broadcast-link-button" id="bc-reset">Reset template</button>
+          <span class="broadcast-status" id="bc-status" aria-live="polite">Tersimpan di browser</span>
+        </div>
+      </div>
+
+      <div class="broadcast-field">
+        <span class="broadcast-field-label" id="bc-preview-label">Preview Pesan</span>
+        <div class="broadcast-preview" id="bc-preview" aria-labelledby="bc-preview-label"></div>
+      </div>
+
+      <div class="broadcast-actions">
+        <button type="button" class="primary-button" id="bc-save" disabled>Simpan ke Daftar</button>
+        <button type="button" class="secondary-button" id="bc-copy-pesan">Salin Pesan</button>
+        <a class="whatsapp-button" id="bc-wa" href="#" target="_blank" rel="noopener">Kirim ke WhatsApp</a>
+      </div>
+      <p class="broadcast-hint broadcast-hint-block" id="bc-wa-hint">Isi nomor WA agar tombol langsung membuka chat ke tamu tersebut. Tanpa nomor, WhatsApp akan meminta memilih kontak.</p>
+    </section>
+
+    <section class="broadcast-card" aria-labelledby="bc-bulk-title">
+      <h2 id="bc-bulk-title">Tambah Banyak Tamu</h2>
+      <p class="broadcast-hint broadcast-hint-block">Satu tamu per baris, format: <strong>Nama | Nomor WA</strong> (nomor boleh dilewati).</p>
+      <div class="broadcast-field">
+        <label for="bc-bulk">Daftar tempel</label>
+        <textarea id="bc-bulk" rows="6" placeholder="Bapak Budi Santoso | 081234567890&#10;Ibu Siti Aminah | 089876543210&#10;Keluarga Pak Rahmat"></textarea>
+      </div>
+      <div class="broadcast-actions">
+        <button type="button" class="primary-button" id="bc-bulk-add" disabled>Tambahkan ke Daftar</button>
+      </div>
+    </section>
+
+    <section class="broadcast-card" aria-labelledby="bc-list-title">
+      <div class="broadcast-list-head">
+        <h2 id="bc-list-title">Daftar Tamu <span class="broadcast-count" id="bc-count">0</span></h2>
+        <button type="button" class="broadcast-link-button" id="bc-export" hidden>Ekspor CSV</button>
+      </div>
+      <div class="broadcast-empty" id="bc-empty">Belum ada tamu tersimpan. Isi form di atas lalu klik <strong>Simpan ke Daftar</strong>.</div>
+      <ul class="guest-list" id="bc-list"></ul>
+    </section>
+
+    <p class="broadcast-note">Data tamu dan template tersimpan di browser ini saja — nomor HP tamu tidak diunggah ke mana pun. Gunakan <strong>Eksport CSV</strong> untuk backup atau memindahkan ke perangkat lain.</p>
+  </main>
+</body>
+</html>

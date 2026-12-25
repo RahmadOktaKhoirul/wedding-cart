@@ -6,8 +6,8 @@ Lingkungan pengujian: Windows, Node.js 22.20.0, Chrome headless.
 
 | Pemeriksaan | Hasil |
 | --- | --- |
-| `npm test` | 72 test lulus |
-| `npm run test:browser` | 31 pemeriksaan lulus |
+| `npm test` | 76 test lulus |
+| `npm run test:browser` | 32 pemeriksaan lulus |
 | `npm run export:assets` | 33 PNG diekspor, ukuran dan rasterisasi diperiksa |
 | Alur desktop 1280px | Keenam babak dimainkan sampai lamaran diterima dan ending |
 | Alur ponsel 375px | Keenam babak dimainkan dengan sentuhan, tanpa scroll horizontal |
@@ -41,6 +41,7 @@ Lingkungan pengujian: Windows, Node.js 22.20.0, Chrome headless.
 - Tombol **Mainkan Kisahnya** di akhir undangan dihapus — hanya ada satu tombol main. Tombol **Kembali** (toolbar, tampil saat bermain) membuka undangan kembali dengan game dibekukan di belakang; klik **Mainkan Game** melanjutkan fase yang sama; Esc dari undangan kembali ke game dan fokus jatuh ke canvas.
 - Audit deploy: semua referensi file relatif dan huruf besar-kecilnya cocok untuk server Linux (uji di `npm test`), serta `dist/` diuji disajikan di subpath `/preview/` (gaya GitHub Pages) tanpa 404 dan tanpa request eksternal.
 - Form RSVP punya tiga pilihan kehadiran yang wajib; payload tervalidasi (`buildRsvpDoc`) dan buku tamu menggabungkan Firestore + lokal tanpa duplikat (`mergeWishes`). Mode cloud dipaksa `off` saat pengujian agar deterministik tanpa jaringan; degradasi graceful (config ada, rules gagal → tetap lokal) terverifikasi tanpa error JS.
+- Panel `broadcast.html` teruji: template default dari config (nama mempelai + tanggal 29.12.2026), link personal `?to=`, normalisasi nomor WA ke format 62, simpan/bulk/salin/hapus tamu, serta sapaan “Kepada Yth. …” + prefill RSVP di undangan. `broadcast.html` ikut ter-build, bisa dibuka `file://`, dan lolos uji subpath.
 - Nama tampilan diganti dari “Tata” menjadi “Rahmad” di seluruh game dan dokumen sesuai config; id internal karakter (`tata`) dan `story.md` tidak diubah.
 - RSVP menyimpan ucapan di `browser ini saja` (tanpa server). Ucapan dirender sebagai teks biasa — pengujian memastikan pesan berisi tag HTML tidak membuat elemen baru dan tidak mengeksekusi skrip. Form dikosongkan setelah kirim dan daftar ucapan tampil kembali setelah muat ulang.
 - Fokus keyboard terkurung di dalam dialog undangan dan halaman di belakang menjadi inert. Alur ini diperiksa pada desktop, ponsel, reduced motion, dan pembukaan langsung `file://`.

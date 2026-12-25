@@ -67,6 +67,16 @@ Mini-game bus tidak memiliki game over. **Hati muncul acak di tiga jalur**, dan 
 - **Main lagi** meminta konfirmasi sebelum mengganti progres lama.
 - Progres tidak dikirim ke server. Jika data simpanan rusak atau tidak konsisten, game kembali ke checkpoint awal yang aman.
 
+## Broadcast Undangan
+
+Halaman admin terpisah: **`broadcast.html`** (mis. `https://domain-anda/broadcast.html`) untuk menyiapkan pesan broadcast ke tamu — tidak ditautkan dari undangan, jadi tamu tidak melihatnya.
+
+- **Template chat** dengan placeholder `{NAMA}` dan `{LINK}`; default diambil dari `config.js` (nama mempelai + tanggal acara), bisa diedit dan di-reset. Tersimpan di browser.
+- **Link personal**: tiap tamu mendapat tautan `?to=Nama` — undangan akan menyapa “Kepada Yth. …” dan mengisi awal nama RSVP.
+- **Nomor WhatsApp** format bebas (`0812…` / `812…` / `62812…`) otomatis dinormalkan ke `wa.me/62812…`; tanpa nomor, tombol membuka pemilih kontak WhatsApp.
+- **Daftar tamu**: simpan satu per satu atau tempel banyak (satu baris `Nama | Nomor`), lalu per tamu: **Kirim WA / Salin Pesan / Ubah / Hapus**.
+- **Ekspor CSV** untuk backup. Data tamu dan template hanya tersimpan di browser — nomor HP tamu tidak diunggah ke mana pun.
+
 ## Aset orisinal
 
 **33 aset PNG sudah diekspor** di `assets/exported/`:

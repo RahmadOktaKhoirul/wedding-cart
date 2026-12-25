@@ -665,6 +665,46 @@ try {
   await screenshot(reducedMenu, 'menu-tablet');
   report('Tampilan tablet 768px tanpa overflow dan panel langsung terbaca');
 
+  // Panel broadcast: template, link personal, daftar tamu, sapaan ?to=
+  const bcContext = await browser.newContext({ viewport: { width: 1280, height: 900 }, permissions: ['clipboard-read', 'clipboard-write'] });
+  const bcPage = await bcContext.newPage();
+  const bcErrors = [];
+  bcPage.on('pageerror', error => bcErrors.push(error.message));
+  bcPage.on('console', message => { if (message.type() === 'error') bcErrors.push(message.text()); });
+  bcPage.on('response', response => { if (response.status() >= 400) bcErrors.push(`${response.status()} ${response.url()}`); });
+  await bcPage.goto(`${base}/broadcast.html`, { waitUntil: 'load' });
+  await bcPage.waitForFunction(() => window.GameLogic && document.getElementById('bc-template'));
+  const broadcastTemplate = await bcPage.locator('#bc-template').inputValue();
+  assert.match(broadcastTemplate, /\{NAMA\}/, 'Template harus punya placeholder {NAMA}');
+  assert.match(broadcastTemplate, /\*Renata & Rahmad\*/, 'Nama mempelai diambil dari config');
+  assert.match(broadcastTemplate, /29 \. 12 \. 2026/, 'Tanggal acara diambil dari config');
+  await bcPage.locator('#bc-name').fill('Bapak Budi Santoso');
+  assert.match(await bcPage.locator('#bc-link').inputValue(), /\?to=Bapak%20Budi%20Santoso/, 'Link personal membawa nama tamu');
+  assert.match(await bcPage.locator('#bc-preview').textContent(), /Bapak Budi Santoso/, 'Preview terpersonalisasi');
+  assert.match(await bcPage.locator('#bc-wa').getAttribute('href'), /^https:\/\/wa\.me\/\?text=/, 'Tanpa nomor membuka pemilih kontak WA');
+  await bcPage.locator('#bc-phone').fill('081234567890');
+  assert.match(await bcPage.locator('#bc-wa').getAttribute('href'), /^https:\/\/wa\.me\/6281234567890\?text=/, 'Nomor dinormalkan ke format 62');
+  await bcPage.locator('#bc-save').click();
+  assert.equal(await bcPage.locator('.guest-item').count(), 1, 'Tamu tersimpan ke daftar');
+  assert.match(await bcPage.locator('.guest-item .guest-wa').getAttribute('href'), /wa\.me\/6281234567890/, 'Tamu pertama punya link WA personal');
+  await bcPage.locator('#bc-bulk').fill('Ibu Siti Aminah | 089876543210\nKeluarga Pak Rahmat');
+  await bcPage.locator('#bc-bulk-add').click();
+  assert.equal(await bcPage.locator('.guest-item').count(), 3, 'Bulk menambah dua tamu sekaligus');
+  await bcPage.locator('.guest-item', { hasText: 'Bapak Budi' }).locator('.guest-copy').click();
+  await bcPage.waitForFunction(() => [...document.querySelectorAll('.guest-copy')].some(button => /Tersalin/.test(button.textContent)), null, { timeout: 5000 });
+  await bcPage.locator('.guest-item', { hasText: 'Ibu Siti' }).locator('.guest-delete').click();
+  assert.equal(await bcPage.locator('.guest-item').count(), 2, 'Hapus tamu bekerja');
+  assert.equal(await bcPage.locator('#bc-count').textContent(), '2', 'Hitung tamu ikut berubah');
+  await screenshot(bcPage, 'broadcast-desktop');
+  await bcPage.goto(`${base}/?to=Bapak%20Budi%20Santoso`, { waitUntil: 'load' });
+  await bcPage.waitForFunction(() => window.GameApp && window.GameApp.ctx);
+  await bcPage.waitForFunction(() => !document.getElementById('invitation-guest').hidden);
+  assert.equal(await bcPage.locator('#invitation-guest').textContent(), 'Kepada Yth. Bapak Budi Santoso', 'Undangan menyapa tamu dari ?to=');
+  assert.equal(await bcPage.locator('#rsvp-name').inputValue(), 'Bapak Budi Santoso', 'Form RSVP diprefill nama tamu');
+  assert.deepEqual(bcErrors, [], `Halaman broadcast bermasalah: ${bcErrors.join(', ')}`);
+  await bcContext.close();
+  report('Panel broadcast: template config, link personal, daftar tamu, dan sapaan ?to= bekerja');
+
   assert.deepEqual(errors, [], `Browser errors: ${errors.join('\n')}`);
   report('Tidak ada JavaScript error atau file runtime yang hilang');
   console.log(`\n${passed} pemeriksaan browser lulus. Screenshot: docs/screenshots/`);
