@@ -1,0 +1,271 @@
+{
+  "original": true,
+  "provisional": true,
+  "source": "js/art.js",
+  "assets": [
+    {
+      "name": "background-village",
+      "label": "Desa tepi selat",
+      "category": "background",
+      "width": 640,
+      "height": 360,
+      "path": "exported/backgrounds/background-village.png"
+    },
+    {
+      "name": "background-village-evening",
+      "label": "Desa sore untuk akhir perjalanan",
+      "category": "background",
+      "width": 640,
+      "height": 360,
+      "path": "exported/backgrounds/background-village-evening.png"
+    },
+    {
+      "name": "background-chat",
+      "label": "Kamar Rahmad dan Renata yang fiktif",
+      "category": "background",
+      "width": 640,
+      "height": 360,
+      "path": "exported/backgrounds/background-chat.png"
+    },
+    {
+      "name": "background-bus",
+      "label": "Jalan desa dari samping bus",
+      "category": "background",
+      "width": 640,
+      "height": 360,
+      "path": "exported/backgrounds/background-bus.png"
+    },
+    {
+      "name": "background-ferry",
+      "label": "Dek kayu kapal penumpang",
+      "category": "background",
+      "width": 640,
+      "height": 360,
+      "path": "exported/backgrounds/background-ferry.png"
+    },
+    {
+      "name": "background-ferry-runner",
+      "label": "Laut tiga jalur untuk kapal",
+      "category": "background",
+      "width": 640,
+      "height": 360,
+      "path": "exported/backgrounds/background-ferry-runner.png"
+    },
+    {
+      "name": "background-meeting",
+      "label": "Jalan pertemuan tepi selat",
+      "category": "background",
+      "width": 640,
+      "height": 360,
+      "path": "exported/backgrounds/background-meeting.png"
+    },
+    {
+      "name": "sprite-tata",
+      "label": "Rahmad — sprite",
+      "category": "character",
+      "width": 32,
+      "height": 40,
+      "path": "exported/sprites/sprite-tata.png"
+    },
+    {
+      "name": "sprite-renata",
+      "label": "Renata — sprite",
+      "category": "character",
+      "width": 32,
+      "height": 40,
+      "path": "exported/sprites/sprite-renata.png"
+    },
+    {
+      "name": "sprite-boku",
+      "label": "Boku — sprite",
+      "category": "character",
+      "width": 24,
+      "height": 20,
+      "path": "exported/sprites/sprite-boku.png"
+    },
+    {
+      "name": "sprite-momo",
+      "label": "Momo — sprite",
+      "category": "character",
+      "width": 24,
+      "height": 20,
+      "path": "exported/sprites/sprite-momo.png"
+    },
+    {
+      "name": "portrait-tata",
+      "label": "Rahmad — potret",
+      "category": "portrait",
+      "width": 64,
+      "height": 64,
+      "path": "exported/portraits/portrait-tata.png"
+    },
+    {
+      "name": "portrait-renata",
+      "label": "Renata — potret",
+      "category": "portrait",
+      "width": 64,
+      "height": 64,
+      "path": "exported/portraits/portrait-renata.png"
+    },
+    {
+      "name": "portrait-boku",
+      "label": "Boku — potret",
+      "category": "portrait",
+      "width": 64,
+      "height": 64,
+      "path": "exported/portraits/portrait-boku.png"
+    },
+    {
+      "name": "portrait-momo",
+      "label": "Momo — potret",
+      "category": "portrait",
+      "width": 64,
+      "height": 64,
+      "path": "exported/portraits/portrait-momo.png"
+    },
+    {
+      "name": "prop-bus",
+      "label": "Bus krem biru",
+      "category": "prop",
+      "width": 104,
+      "height": 58,
+      "path": "exported/props/prop-bus.png"
+    },
+    {
+      "name": "prop-hole",
+      "label": "Lubang jalan",
+      "category": "prop",
+      "width": 46,
+      "height": 14,
+      "path": "exported/props/prop-hole.png"
+    },
+    {
+      "name": "prop-heart",
+      "label": "Hati rose",
+      "category": "prop",
+      "width": 16,
+      "height": 16,
+      "path": "exported/props/prop-heart.png"
+    },
+    {
+      "name": "prop-dermaga-sign",
+      "label": "Plang DERMAGA",
+      "category": "prop",
+      "width": 96,
+      "height": 76,
+      "path": "exported/props/prop-dermaga-sign.png"
+    },
+    {
+      "name": "prop-dock-gate",
+      "label": "Gerbang dermaga dengan pos jaga",
+      "category": "prop",
+      "width": 240,
+      "height": 220,
+      "path": "exported/props/prop-dock-gate.png"
+    },
+    {
+      "name": "prop-boat-runner",
+      "label": "Kapal tiga jalur",
+      "category": "prop",
+      "width": 48,
+      "height": 76,
+      "path": "exported/props/prop-boat-runner.png"
+    },
+    {
+      "name": "prop-rock",
+      "label": "Batu di laut",
+      "category": "prop",
+      "width": 54,
+      "height": 42,
+      "path": "exported/props/prop-rock.png"
+    },
+    {
+      "name": "prop-small-island",
+      "label": "Pulau kecil di laut",
+      "category": "prop",
+      "width": 70,
+      "height": 54,
+      "path": "exported/props/prop-small-island.png"
+    },
+    {
+      "name": "prop-destination-island",
+      "label": "Pulau tujuan dan dermaga",
+      "category": "prop",
+      "width": 220,
+      "height": 230,
+      "path": "exported/props/prop-destination-island.png"
+    },
+    {
+      "name": "prop-lifebuoy",
+      "label": "Pelampung penyelamat",
+      "category": "prop",
+      "width": 24,
+      "height": 24,
+      "path": "exported/props/prop-lifebuoy.png"
+    },
+    {
+      "name": "prop-bench",
+      "label": "Bangku kayu",
+      "category": "prop",
+      "width": 44,
+      "height": 28,
+      "path": "exported/props/prop-bench.png"
+    },
+    {
+      "name": "prop-flowerpot",
+      "label": "Pot bunga",
+      "category": "prop",
+      "width": 24,
+      "height": 28,
+      "path": "exported/props/prop-flowerpot.png"
+    },
+    {
+      "name": "prop-lamp",
+      "label": "Lampu jalan hangat",
+      "category": "prop",
+      "width": 24,
+      "height": 46,
+      "path": "exported/props/prop-lamp.png"
+    },
+    {
+      "name": "prop-shell",
+      "label": "Kerang krem",
+      "category": "prop",
+      "width": 16,
+      "height": 12,
+      "path": "exported/props/prop-shell.png"
+    },
+    {
+      "name": "prop-bag",
+      "label": "Ransel cokelat Rahmad",
+      "category": "prop",
+      "width": 22,
+      "height": 24,
+      "path": "exported/props/prop-bag.png"
+    },
+    {
+      "name": "prop-message",
+      "label": "Pesan berhati",
+      "category": "prop",
+      "width": 26,
+      "height": 20,
+      "path": "exported/props/prop-message.png"
+    },
+    {
+      "name": "prop-cat-photo",
+      "label": "Foto pixel Boku dan Momo",
+      "category": "prop",
+      "width": 34,
+      "height": 28,
+      "path": "exported/props/prop-cat-photo.png"
+    },
+    {
+      "name": "prop-dermaga-finish",
+      "label": "Plang DERMAGA — FINIS",
+      "category": "prop",
+      "width": 96,
+      "height": 76,
+      "path": "exported/props/prop-dermaga-finish.png"
+    }
+  ]
+}

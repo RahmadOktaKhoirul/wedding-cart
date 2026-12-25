@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2F493A">
+  <meta name="description" content="Seberang Cerita Kita, game pixel art tentang perjalanan cinta Rahmad dan Renata.">
+  <title>Seberang Cerita Kita</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="js/story-data.js" defer></script>
+  <script src="js/art.js" defer></script>
+  <script src="js/game-logic.js" defer></script>
+  <script src="js/audio.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/game.js" defer></script>
+</head>
+<body>
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-heart" viewBox="0 0 16 16"><path fill="currentColor" d="M2 2h4v2h4V2h4v2h2v5h-2v2h-2v2h-2v2H6v-2H4v-2H2V9H0V4h2z"/></symbol>
+      <symbol id="i-book" viewBox="0 0 16 16"><path fill="currentColor" d="M2 1h5v1h2V1h5v2h1v11H9v1H7v-1H1V3h1zm1 2v9h4V4H6V3zm6 1v8h4V3h-2v1z"/></symbol>
+      <symbol id="i-volume" viewBox="0 0 16 16"><path fill="currentColor" d="M1 5h3V3h2V1h2v14H6v-2H4v-2H1zm9-1h2v2h2v4h-2v2h-2v-2h2V6h-2z"/></symbol>
+      <symbol id="i-muted" viewBox="0 0 16 16"><path fill="currentColor" d="M1 5h3V3h2V1h2v14H6v-2H4v-2H1zm9 0h1v1h1V5h1v1h-1v1h1v1h-1V7h-1v1h-1V7h1V6h-1z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 16 16"><path fill="currentColor" d="M8 2h2v2h2v2h2v4h-2v2h-2v2H8v-3H1V5h7z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 16 16"><path fill="currentColor" d="M3 2h4v12H3zm6 0h4v12H9z"/></symbol>
+      <symbol id="i-leaf" viewBox="0 0 16 16"><path fill="currentColor" d="M10 1h5v6h-1v3h-2v2H8v2H5v2H3v-3H1v-3h2V7h2V4h3V2h2zm0 4H8v2H6v2H4v2h2V9h2V7h2z"/></symbol>
+      <symbol id="i-close" viewBox="0 0 16 16"><path fill="currentColor" d="M2 2h2v2h2v2h4V4h2V2h2v2h-2v2h-2v4h2v2h2v2h-2v-2h-2v-2H6v2H4v2H2v-2h2v-2h2V6H4V4H2z"/></symbol>
+      <symbol id="i-check" viewBox="0 0 16 16"><path fill="currentColor" d="M12 2h2v3h-2v3h-2v2H8v2H6v2H4v-2H2v-2H0V7h3v2h2v1h1V8h2V6h2V4h2z"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 16 16"><path fill="currentColor" d="M5 1h6v2h2v4h1v8H2V7h1V3h2zm0 2v4h6V3zm2 7v3h2v-3z"/></symbol>
+      <symbol id="i-play" viewBox="0 0 16 16"><path fill="currentColor" d="M3 1h2v2h3v2h3v2h3v2h-3v2H8v2H5v2H3z"/></symbol>
+      <symbol id="i-download" viewBox="0 0 16 16"><path fill="currentColor" d="M6 1h4v5h4l-6 6-6-6h4zm-5 12h14v2H1z"/></symbol>
+      <symbol id="i-up" viewBox="0 0 16 16"><path fill="currentColor" d="M6 1h4v2h2v2h2v2h2v2h-4v6H4V9H0V7h2V5h2V3h2z"/></symbol>
+      <symbol id="i-message" viewBox="0 0 16 16"><path fill="currentColor" d="M1 1h14v11H8v2H5v2H3v-4H1zm2 2v7h3v2h1v-2h6V3zm2 2h2v2H5zm4 0h2v2H9z"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#game-canvas">Langsung ke permainan</a>
+
+  <div class="invitation-overlay" id="invitation-overlay" role="dialog" aria-modal="true" aria-labelledby="invitation-title" data-state="closed">
+    <div class="invitation-card">
+      <span class="invitation-heart invitation-heart-one" aria-hidden="true">♥</span>
+      <span class="invitation-heart invitation-heart-two" aria-hidden="true">♥</span>
+      <p class="invitation-eyebrow" id="invitation-eyebrow">UNDANGAN PERNIKAHAN</p>
+      <canvas id="invitation-canvas" width="300" height="200" role="img" aria-label="Amplop undangan pernikahan pixel art dengan segel hati.">Browser Anda perlu mendukung canvas untuk membuka undangan ini.</canvas>
+
+      <div class="invitation-intro" id="invitation-intro">
+        <h2 class="invitation-title" id="invitation-title">Rahmad <span aria-hidden="true">&amp;</span> Renata</h2>
+        <p class="invitation-subtitle">Dengan penuh sukacita, kami mengundang Anda</p>
+        <p class="invitation-text">Sebuah kisah dimulai dari sebuah layar, tumbuh menyeberangi jarak, dan menunggu untuk dimainkan bersama.</p>
+        <div class="invitation-actions">
+          <button class="primary-button button-block" id="invitation-open" data-action="invitation-open"><span id="invitation-open-label">Buka Undangan</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button class="text-button" data-action="invitation-skip"><span id="invitation-skip-label">Lewati, langsung main</span></button>
+          <p class="invitation-hint" id="invitation-hint">Ketuk tombol untuk membuka undangan</p>
+        </div>
+      </div>
+
+      <div class="invitation-letter" id="invitation-letter" tabindex="-1" hidden>
+        <section class="invitation-section" aria-labelledby="inv-bride-heading">
+          <h3 class="invitation-section-title" id="inv-bride-heading">Mempelai</h3>
+          <div class="bride-grid">
+            <div class="bride-card">
+              <canvas width="64" height="64" data-portrait="tata" aria-label="Potret Rahmad"></canvas>
+              <div class="bride-copy"><strong id="groom-name">Rahmad</strong><span id="groom-role">Pengantin Pria</span><small class="bride-parents" id="groom-parents"></small></div>
+            </div>
+            <div class="bride-card">
+              <canvas width="64" height="64" data-portrait="renata" aria-label="Potret Renata"></canvas>
+              <div class="bride-copy"><strong id="bride-name">Renata</strong><span id="bride-role">Pengantin Wanita</span><small class="bride-parents" id="bride-parents"></small></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="invitation-section" aria-labelledby="inv-time-heading">
+          <h3 class="invitation-section-title" id="inv-time-heading">Waktu &amp; Tempat</h3>
+          <div class="event-grid" id="invitation-events">
+            <div class="info-card info-card-time"><span>Waktu</span><strong>Segera diumumkan</strong></div>
+            <div class="info-card info-card-place"><span>Tempat</span><strong>Segera diumumkan</strong></div>
+          </div>
+          <p class="invitation-note" id="events-note">Tanggal dan lokasi akan diungkapkan kemudian.</p>
+        </section>
+
+        <section class="invitation-section invitation-game-cta" aria-labelledby="inv-game-heading">
+          <h3 class="invitation-section-title" id="inv-game-heading">Kisah Kita</h3>
+          <div class="game-cta-frame">
+            <span class="cta-heart cta-heart-left" aria-hidden="true">♥</span>
+            <button class="primary-button button-block game-cta" id="invitation-play-game" data-action="invitation-play">
+              <span id="invitation-play-label">Mainkan Game</span> <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
+            </button>
+            <span class="cta-heart cta-heart-right" aria-hidden="true">♥</span>
+          </div>
+          <p class="invitation-note" id="game-cta-note">Mainkan game untuk mengetahui kisah cinta Rahmad dan Renata.</p>
+        </section>
+
+        <section class="invitation-section" aria-labelledby="inv-gallery-heading">
+          <h3 class="invitation-section-title" id="inv-gallery-heading">Galeri Kenangan</h3>
+          <div class="gallery-grid" id="invitation-gallery"></div>
+        </section>
+
+        <section class="invitation-section" aria-labelledby="inv-rsvp-heading">
+          <h3 class="invitation-section-title" id="inv-rsvp-heading">RSVP &amp; Ucapan</h3>
+          <form class="rsvp-form" id="rsvp-form">
+            <label for="rsvp-name" id="rsvp-name-label">Nama</label>
+            <input id="rsvp-name" name="name" type="text" maxlength="40" autocomplete="name" placeholder="Nama Anda" required>
+            <span class="rsvp-field-label" id="rsvp-attendance-label">Konfirmasi Kehadiran</span>
+            <div class="attendance-options" role="radiogroup" aria-labelledby="rsvp-attendance-label">
+              <label class="attendance-chip"><input type="radio" name="attendance" value="hadir" required><span id="attendance-present">Hadir</span></label>
+              <label class="attendance-chip"><input type="radio" name="attendance" value="ragu"><span id="attendance-unsure">Masih Ragu</span></label>
+              <label class="attendance-chip"><input type="radio" name="attendance" value="tidak"><span id="attendance-absent">Tidak Hadir</span></label>
+            </div>
+            <label for="rsvp-message" id="rsvp-message-label">Ucapan</label>
+            <textarea id="rsvp-message" name="message" maxlength="240" rows="3" placeholder="Tulis ucapan untuk Rahmad &amp; Renata" required></textarea>
+            <button class="primary-button button-block" type="submit">Kirim Ucapan <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+          </form>
+          <ul class="wish-list" id="wish-list" aria-live="polite" aria-label="Ucapan yang diterima"></ul>
+          <p class="invitation-note" id="rsvp-note">Ucapan tersimpan di browser ini saja, tanpa server.</p>
+        </section>
+
+        <section class="invitation-section" id="invitation-gift" aria-labelledby="inv-gift-heading" hidden>
+          <h3 class="invitation-section-title" id="inv-gift-heading">Amplop Digital</h3>
+          <p class="gift-note" id="gift-note"></p>
+          <div class="gift-list" id="gift-list"></div>
+          <a class="primary-button" id="gift-whatsapp" hidden target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg><span id="gift-whatsapp-label">Kirim via WhatsApp</span></a>
+          <p class="invitation-note" id="copy-feedback" aria-live="polite"></p>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <button class="brand" id="brand-home" aria-label="Kembali ke menu Seberang Cerita Kita">
+        <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-heart"/></svg></span>
+        <span class="brand-copy"><span class="brand-name">Seberang Cerita Kita</span><span class="brand-caption">Kisah Rahmad &amp; Renata</span></span>
+      </button>
+      <nav class="header-actions" aria-label="Menu permainan">
+        <button class="nav-button" id="guide-button" aria-label="Buka panduan bermain"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>Panduan</span></button>
+        <button class="nav-button" id="album-button" aria-label="Buka album kenangan"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><span>Kenangan</span><span class="nav-count" id="album-count">0</span></button>
+        <button class="nav-button sound-button" id="sound-button" aria-label="Aktifkan suara" aria-pressed="false"><svg class="icon" aria-hidden="true"><use id="sound-icon" href="#i-muted"/></svg><span id="sound-label">Suara mati</span></button>
+      </nav>
+    </header>
+
+    <main class="game-layout">
+      <section class="play-column" aria-label="Permainan Seberang Cerita Kita">
+        <div class="game-frame">
+          <div class="frame-toolbar">
+            <div class="chapter-label"><span class="status-dot" aria-hidden="true"></span><span id="chapter-label">SEBUAH KISAH PRIBADI</span></div>
+            <div class="frame-tools">
+              <button id="pause-button" class="pause-button" hidden><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><span>Jeda</span></button>
+              <button id="invitation-back" class="pause-button" data-action="invitation-back" hidden aria-label="Kembali ke halaman undangan"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span>Kembali</span></button>
+            </div>
+          </div>
+          <div class="game-stage menu-stage" id="game-stage">
+            <canvas id="game-canvas" width="640" height="360" tabindex="0" role="img" aria-label="Desa pixel art di tepi selat. Menu Seberang Cerita Kita.">Browser Anda perlu mendukung canvas untuk memainkan game ini.</canvas>
+            <div class="scene-hud" id="scene-hud" aria-live="polite"></div>
+            <div class="stage-overlay" id="stage-overlay"></div>
+            <button class="interaction-hint" id="interaction-hint" hidden></button>
+            <div class="scene-toast" id="scene-toast" role="status" hidden></div>
+          </div>
+          <div class="controls-bar">
+            <div id="control-description" class="control-description"><span class="keycap">Enter</span><span>Mulai cerita</span></div>
+            <button id="help-small" class="text-button">Cara bermain <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+
+        <div class="touch-controls" id="touch-controls" aria-label="Kontrol sentuh" hidden>
+          <div class="direction-pad" id="direction-pad">
+            <button class="touch-button direction-up" data-direction="up" aria-label="Bergerak ke atas"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
+            <button class="touch-button direction-left" data-direction="left" aria-label="Bergerak ke kiri"><svg class="icon arrow-left" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <span class="pad-center" aria-hidden="true"><svg class="icon"><use href="#i-leaf"/></svg></span>
+            <button class="touch-button direction-right" data-direction="right" aria-label="Bergerak ke kanan"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button class="touch-button direction-down" data-direction="down" aria-label="Bergerak ke bawah"><svg class="icon arrow-down" aria-hidden="true"><use href="#i-up"/></svg></button>
+          </div>
+          <div class="bus-lane-controls" id="bus-lane-controls" hidden>
+            <button class="touch-button lane-button" id="bus-lane-up" aria-label="Pindah ke jalur lebih atas"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg><span>Naik</span></button>
+            <div class="lane-status"><strong id="bus-lane-label">Jalur 2 / 3</strong><span>Bus otomatis</span></div>
+            <button class="touch-button lane-button" id="bus-lane-down" aria-label="Pindah ke jalur lebih bawah"><svg class="icon arrow-down" aria-hidden="true"><use href="#i-up"/></svg><span>Turun</span></button>
+          </div>
+          <div class="ferry-lane-controls" id="ferry-lane-controls" hidden>
+            <button class="touch-button lane-button" id="ferry-lane-left" aria-label="Pindah kapal ke jalur kiri"><svg class="icon arrow-left" aria-hidden="true"><use href="#i-arrow"/></svg><span>Kiri</span></button>
+            <div class="lane-status"><strong id="ferry-lane-label">Jalur 2 / 3</strong><span>Hati bonus</span></div>
+            <button class="touch-button lane-button" id="ferry-lane-right" aria-label="Pindah kapal ke jalur kanan"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span>Kanan</span></button>
+          </div>
+          <div class="touch-actions">
+            <button class="touch-button action-button" id="touch-action"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg><span>Interaksi</span></button>
+          </div>
+        </div>
+        <p class="story-footnote"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg><span>Sebuah kisah yang diceritakan, lalu dimainkan.</span></p>
+      </section>
+
+      <aside class="journey-panel" aria-labelledby="journey-heading">
+        <div class="journey-heading">
+          <span class="section-eyebrow">ENAM BABAK, SATU KISAH</span>
+          <div class="journey-title-row"><h2 id="journey-heading">Perjalanan kita</h2><span id="progress-count" class="progress-count">0/6</span></div>
+          <p>Dari layar, hingga sebuah janji.</p>
+        </div>
+        <ol class="chapter-list" id="chapter-list"></ol>
+        <div class="memory-progress">
+          <div id="memory-hearts" class="memory-hearts" aria-hidden="true"></div>
+          <p id="memory-caption">Kenangan yang terangkai</p>
+        </div>
+        <div class="cast-panel">
+          <h3>Teman seperjalanan</h3>
+          <div class="cast-people">
+            <div class="cast-person"><canvas width="64" height="64" data-portrait="tata" aria-label="Potret Rahmad"></canvas><div><strong>Rahmad</strong><span>Kamu memainkannya</span></div></div>
+            <div class="cast-person"><canvas width="64" height="64" data-portrait="renata" aria-label="Potret Renata"></canvas><div><strong>Renata</strong><span>Yang dinanti</span></div></div>
+          </div>
+          <div class="cast-cats"><span><canvas width="64" height="64" data-portrait="boku" aria-label="Boku, kucing Rahmad"></canvas>Boku</span><span><canvas width="64" height="64" data-portrait="momo" aria-label="Momo, kucing Renata"></canvas>Momo</span><span class="cast-note">Dua kucing,<br>awal kedekatan.</span></div>
+        </div>
+        <button id="story-notes-button" class="prototype-link">Tentang prototipe ini <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </aside>
+    </main>
+
+    <footer class="app-footer"><span><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Rahmad &amp; Renata</span><span>Pixel art orisinal. Cerita yang personal.</span></footer>
+  </div>
+
+  <dialog class="game-modal" id="game-modal" aria-labelledby="modal-title">
+    <div class="modal-header"><h2 id="modal-title">Panduan</h2><button class="icon-button" id="modal-close" aria-label="Tutup jendela"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div id="modal-content" class="modal-content"></div>
+  </dialog>
+  <div class="sr-only" id="live-region" aria-live="polite" aria-atomic="true"></div>
+  <noscript><p class="noscript-message">Aktifkan JavaScript di browser untuk memainkan Seberang Cerita Kita.</p></noscript>
+</body>
+</html>
