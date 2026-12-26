@@ -26,7 +26,7 @@ const screenshot = async (page, name) => {
 const state = page => page.evaluate(() => window.GameApp.getDebugState());
 async function ready(page, url = base, options = {}) {
   page.on('pageerror', error => errors.push(error.message));
-  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+  page.on('console', message => { if (message.type() === 'error' && !message.text().includes('ERR_ABORTED')) errors.push(message.text()); });
   page.on('response', response => { if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`); });
   await page.goto(url, { waitUntil: 'load' });
   await page.waitForFunction(() => window.GameApp && window.GameApp.ctx);
@@ -42,6 +42,15 @@ async function ready(page, url = base, options = {}) {
   }
 }
 async function reloadFresh(page) {
+  // Sebelum reload, tunggu foto galeri selesai dimuat agar tidak ada request terputus yang memicu error palsu.
+  await page.evaluate(async () => {
+    const images = [...document.querySelectorAll('.gallery-photo')];
+    images.forEach(image => { image.loading = 'eager'; });
+    await Promise.all(images.map(image => image.complete ? Promise.resolve() : new Promise(resolve => {
+      image.addEventListener('load', resolve, { once: true });
+      image.addEventListener('error', resolve, { once: true });
+    })));
+  }).catch(() => {});
   await page.reload();
   await page.waitForFunction(() => window.GameApp && window.GameApp.ctx);
   await page.evaluate(() => { window.GameApp.rsvpCloudMode = 'off'; });
@@ -695,7 +704,7 @@ try {
   const bcPage = await bcContext.newPage();
   const bcErrors = [];
   bcPage.on('pageerror', error => bcErrors.push(error.message));
-  bcPage.on('console', message => { if (message.type() === 'error') bcErrors.push(message.text()); });
+  bcPage.on('console', message => { if (message.type() === 'error' && !message.text().includes('ERR_ABORTED')) bcErrors.push(message.text()); });
   bcPage.on('response', response => { if (response.status() >= 400) bcErrors.push(`${response.status()} ${response.url()}`); });
   await bcPage.goto(`${base}/broadcast.html`, { waitUntil: 'load' });
   await bcPage.waitForFunction(() => window.GameLogic && document.getElementById('bc-template'));

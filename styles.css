@@ -84,7 +84,7 @@ button:disabled:active{transform:none}
 .gallery-item:hover{transform:rotate(0deg) translateY(-3px);box-shadow:0 6px 0 var(--shadow)}
 .gallery-item::before{content:"";position:absolute;top:-7px;left:50%;width:46px;height:15px;background:rgba(240,216,208,.85);border:1px solid rgba(199,121,116,.4);transform:translateX(-50%) rotate(-2deg);z-index:1}
 .gallery-item canvas{display:block;width:100%;height:auto;image-rendering:pixelated;background:var(--sage)}
-.gallery-item img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 28%;background:var(--sage);animation:kenburns 14s ease-in-out infinite alternate}
+.gallery-item img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center 28%;background:var(--sage);animation:kenburns 14s ease-in-out infinite alternate}
 .gallery-item:nth-child(2n) img{animation-delay:-4.7s}
 .gallery-item:nth-child(3n) img{animation-delay:-9.3s}
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.07)}}

@@ -807,7 +807,7 @@
           img.src = photo.src;
           img.alt = photo.title || `Foto kenangan ${index + 1}`;
           img.width = 160;
-          img.height = 90;
+          img.height = 160;
           img.loading = 'lazy';
           img.addEventListener('error', () => {
             if (img.parentNode) img.replaceWith(buildScene(index, chapter));
