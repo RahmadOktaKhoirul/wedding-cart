@@ -1,5 +1,5 @@
 import { chromium } from 'playwright';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -119,3 +119,66 @@ try {
   console.log(`${result.catalog.length} aset PNG orisinal diekspor ke assets/exported/.`);
   console.log('Pratinjau: docs/screenshots/asset-sheet.png');
 } finally { await browser.close(); }
+
+// --- Daftar foto galeri: pindai assets/foto sesuai config (huruf besar-kecil harus tepat) ---
+function caseSensitiveExists(base, relative) {
+  let current = base;
+  for (const segment of relative.split(/[\\/]/).filter(Boolean)) {
+    if (!existsSync(current)) return false;
+    const entries = readdirSync(current);
+    if (!entries.includes(segment)) return false;
+    current = resolve(current, segment);
+  }
+  return true;
+}
+
+const configSource = readFileSync(resolve(root, 'config.js'), 'utf8');
+const configSandbox = {};
+new Function('window', configSource)(configSandbox);
+const titles = (configSandbox.WEDDFLIX && configSandbox.WEDDFLIX.titles) || {};
+const photoKeys = Object.keys(titles)
+  .filter(key => /^(galeri|momen)-\d+$/.test(key))
+  .sort((a, b) => {
+    const [groupA, numberA] = a.split('-');
+    const [groupB, numberB] = b.split('-');
+    if (groupA !== groupB) return groupA === 'galeri' ? -1 : 1;
+    return Number(numberA) - Number(numberB);
+  });
+const seenSources = new Set();
+const galleryPhotos = [];
+for (const key of photoKeys) {
+  const entry = titles[key];
+  const src = entry && entry.image;
+  if (!src || seenSources.has(src) || !caseSensitiveExists(root, src)) continue;
+  seenSources.add(src);
+  galleryPhotos.push({ src, title: entry.title || key });
+}
+// File yang benar-benar ada di assets/foto (nama bebas) — judul diambil berurutan dari config
+const fotoDir = resolve(root, 'assets/foto');
+if (existsSync(fotoDir)) {
+  const usedTitles = new Set(galleryPhotos.map(photo => photo.title).filter(Boolean));
+  let titleCursor = 0;
+  const files = readdirSync(fotoDir).filter(name => /\.(jpe?g|png|webp)$/i.test(name)).sort();
+  for (const name of files) {
+    const src = `assets/foto/${name}`;
+    if (seenSources.has(src)) continue;
+    seenSources.add(src);
+    let title;
+    while (titleCursor < photoKeys.length) {
+      const candidate = titles[photoKeys[titleCursor]] && titles[photoKeys[titleCursor]].title;
+      titleCursor += 1;
+      if (candidate && !usedTitles.has(candidate)) {
+        title = candidate;
+        usedTitles.add(candidate);
+        break;
+      }
+    }
+    if (title) galleryPhotos.push({ src, title });
+    else galleryPhotos.push({ src });
+  }
+}
+const photoBanner = '// Daftar foto galeri — dibuat otomatis oleh `npm run export:assets`.\n// Letakkan foto di assets/foto/ lalu jalankan ulang perintah tersebut.\n';
+await writeFile(resolve(root, 'js/photos-data.js'), photoBanner + `window.PHOTO_LIST = ${JSON.stringify(galleryPhotos, null, 2)};\n`, 'utf8');
+console.log(galleryPhotos.length
+  ? `${galleryPhotos.length} foto galeri terdaftar di js/photos-data.js.`
+  : 'Belum ada foto di assets/foto — galeri memakai scene game.');

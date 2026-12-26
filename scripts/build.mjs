@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const output = resolve(root, 'dist');
-const required = ['index.html', 'broadcast.html', 'styles.css', 'config.js', 'js/story-data.js', 'js/art.js', 'js/game-logic.js', 'js/audio.js', 'js/ui.js', 'js/game.js', 'js/broadcast.js', 'assets/favicon.svg'];
+const required = ['index.html', 'broadcast.html', 'styles.css', 'config.js', 'js/photos-data.js', 'js/story-data.js', 'js/art.js', 'js/game-logic.js', 'js/audio.js', 'js/ui.js', 'js/game.js', 'js/broadcast.js', 'assets/favicon.svg'];
 for (const file of required) {
   try { await stat(resolve(root, file)); }
   catch { console.error(`File belum tersedia: ${file}`); process.exit(1); }

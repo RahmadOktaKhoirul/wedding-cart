@@ -125,3 +125,15 @@ function caseSensitiveExists(base, relative) {
   }
   return true;
 }
+
+test('daftar foto galeri valid dan filenya benar-benar ada', () => {
+  const source = fs.readFileSync(path.join(root, 'js/photos-data.js'), 'utf8');
+  const match = source.match(/window\.PHOTO_LIST = (\[[\s\S]*?\]);/);
+  assert.ok(match, 'photos-data.js memuat window.PHOTO_LIST');
+  const photos = JSON.parse(match[1]);
+  assert.ok(Array.isArray(photos));
+  photos.forEach(photo => {
+    assert.ok(photo.src && typeof photo.src === 'string', 'setiap foto punya src');
+    assert.ok(caseSensitiveExists(root, photo.src), `foto tidak ada atau huruf tidak cocok: ${photo.src}`);
+  });
+});

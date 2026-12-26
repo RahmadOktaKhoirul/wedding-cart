@@ -81,6 +81,11 @@ window.WEDDFLIX = {
       giftTitleEmphasis: "Digital",
       guestbookTitle: "Apa Kata Mereka",
       mapTitle: "Lokasi Resepsi",
+      openingTitle: "Sepatah Kata",
+      openingText: "Terima kasih telah membuka undangan ini. Dengan penuh sukacita, kami mengundang Anda untuk hadir dan merayakan awal perjalanan kami. Semoga kisah singkat ini menghangatkan hati sebelum hari bahagia tiba.",
+      closingTitle: "Terima Kasih",
+      closingText: "Terima kasih atas waktu, doa, dan cinta yang Anda berikan. Kehadiran Anda adalah hadiah terindah bagi kami. Sampai bertemu di hari bahagia kami!",
+      closingLead: "Dengan cinta,",
     },
   },
 

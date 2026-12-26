@@ -9,6 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="styles.css">
   <script src="config.js" defer></script>
+  <script src="js/photos-data.js" defer></script>
   <script src="js/story-data.js" defer></script>
   <script src="js/art.js" defer></script>
   <script src="js/game-logic.js" defer></script>
@@ -56,6 +57,12 @@
       </div>
 
       <div class="invitation-letter" id="invitation-letter" tabindex="-1" hidden>
+        <section class="invitation-section invitation-opening" aria-labelledby="inv-opening-heading">
+          <h3 class="invitation-section-title" id="inv-opening-heading">Sepatah Kata</h3>
+          <p class="invitation-greeting" id="invitation-opening-text">Terima kasih telah membuka undangan ini. Dengan penuh sukacita, kami mengundang Anda untuk hadir dan merayakan awal perjalanan kami. Semoga kisah singkat ini menghangatkan hati sebelum hari bahagia tiba.</p>
+          <p class="invitation-ornament" aria-hidden="true">♥ · ♥ · ♥</p>
+        </section>
+
         <section class="invitation-section" aria-labelledby="inv-bride-heading">
           <h3 class="invitation-section-title" id="inv-bride-heading">Mempelai</h3>
           <div class="bride-grid">
@@ -121,6 +128,14 @@
           <div class="gift-list" id="gift-list"></div>
           <a class="primary-button" id="gift-whatsapp" hidden target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg><span id="gift-whatsapp-label">Kirim via WhatsApp</span></a>
           <p class="invitation-note" id="copy-feedback" aria-live="polite"></p>
+        </section>
+
+        <section class="invitation-section invitation-closing" aria-labelledby="inv-closing-heading">
+          <h3 class="invitation-section-title" id="inv-closing-heading">Terima Kasih</h3>
+          <p class="invitation-greeting" id="invitation-closing-text">Terima kasih atas waktu, doa, dan cinta yang Anda berikan. Kehadiran Anda adalah hadiah terindah bagi kami. Sampai bertemu di hari bahagia kami!</p>
+          <p class="invitation-closing-lead" id="invitation-closing-lead">Dengan cinta,</p>
+          <p class="invitation-closing-sign"><strong id="invitation-sign-names">Rahmad &amp; Renata</strong></p>
+          <p class="invitation-hashtag" id="invitation-closing-hashtag">#RahmadDanRenata</p>
         </section>
 
       </div>

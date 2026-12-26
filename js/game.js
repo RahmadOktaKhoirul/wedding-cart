@@ -775,16 +775,17 @@
       const grid = document.getElementById('invitation-gallery');
       if (!grid || grid.childElementCount) return;
       const scenes = ['chat', 'chat', 'bus', 'ferry-runner', 'meeting', 'village-evening'];
+      const photos = Array.isArray(window.PHOTO_LIST) ? window.PHOTO_LIST : [];
+      const chapters = this.story.chapters;
+      const slotCount = Math.max(chapters.length, photos.length);
       const source = document.createElement('canvas');
       source.width = 640;
       source.height = 360;
       const sourceCtx = source.getContext('2d');
       sourceCtx.imageSmoothingEnabled = false;
-      this.story.chapters.forEach((chapter, index) => {
+      const buildScene = (index, chapter) => {
         sourceCtx.clearRect(0, 0, source.width, source.height);
-        window.PixelArt.drawBackground(sourceCtx, scenes[index] || 'village', { time: 0, reducedMotion: true });
-        const figure = document.createElement('figure');
-        figure.className = 'gallery-item';
+        window.PixelArt.drawBackground(sourceCtx, scenes[index % scenes.length] || 'village', { time: 0, reducedMotion: true });
         const canvas = document.createElement('canvas');
         canvas.width = 160;
         canvas.height = 90;
@@ -793,11 +794,30 @@
         const ctx = canvas.getContext('2d');
         ctx.imageSmoothingEnabled = false;
         ctx.drawImage(source, 0, 0, source.width, source.height, 0, 0, canvas.width, canvas.height);
-        const caption = document.createElement('figcaption');
-        caption.textContent = `${index + 1}. ${chapter.memoryTitle}`;
-        figure.append(canvas, caption);
+        return canvas;
+      };
+      for (let index = 0; index < slotCount; index++) {
+        const chapter = chapters[index % chapters.length];
+        const figure = document.createElement('figure');
+        figure.className = 'gallery-item';
+        const photo = photos[index];
+        if (photo && photo.src) {
+          const img = document.createElement('img');
+          img.className = 'gallery-photo';
+          img.src = photo.src;
+          img.alt = photo.title || `Foto kenangan ${index + 1}`;
+          img.width = 160;
+          img.height = 90;
+          img.loading = 'lazy';
+          img.addEventListener('error', () => {
+            if (img.parentNode) img.replaceWith(buildScene(index, chapter));
+          });
+          figure.append(img);
+        } else {
+          figure.append(buildScene(index, chapter));
+        }
         grid.append(figure);
-      });
+      }
     }
 
     readWishes() {
@@ -996,6 +1016,14 @@
       setText('#bride-name', bride.name);
       setText('#bride-parents', bride.parents);
       setText('#game-cta-note', `Mainkan game untuk mengetahui kisah cinta ${groom.short} dan ${bride.short}.`);
+      setText('#inv-opening-heading', sections.openingTitle);
+      setText('#invitation-opening-text', sections.openingText);
+      setText('#inv-closing-heading', sections.closingTitle);
+      setText('#invitation-closing-text', sections.closingText);
+      setText('#invitation-closing-lead', sections.closingLead);
+      const signNames = document.getElementById('invitation-sign-names');
+      if (signNames && groom.short && bride.short) signNames.textContent = `${groom.short} & ${bride.short}`;
+      setText('#invitation-closing-hashtag', couple.hashtag);
       const labels = ui.rsvpForm || {};
       setText('#rsvp-name-label', labels.nameLabel);
       setText('#rsvp-message-label', labels.messageLabel);

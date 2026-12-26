@@ -348,14 +348,19 @@ try {
   await screenshot(page, 'undangan-desktop');
   await page.locator('#invitation-open').click();
   assert.equal(await page.locator('#invitation-letter').isVisible(), true, 'Isi undangan harus muncul setelah amplop dibuka');
-  assert.equal(await page.locator('.invitation-section').count(), 6, 'Undangan lengkap harus memiliki enam bagian');
+  assert.equal(await page.locator('.invitation-section').count(), 8, 'Undangan lengkap harus memiliki delapan bagian: pembuka, mempelai, acara, kisah, galeri, RSVP, amplop, dan penutup');
+  assert.match(await page.locator('#inv-opening-heading').textContent(), /Sepatah Kata/, 'Sapaan pembuka menjadi bagian pertama surat');
+  assert.match(await page.locator('#invitation-opening-text').textContent(), /membuka undangan ini/);
   assert.match(await page.locator('#inv-game-heading').textContent(), /Kisah Kita/, 'Judul Kisah Kita harus tetap tampil');
   assert.equal(await page.locator('#invitation-play-game').count(), 1, 'Tombol Mainkan Game harus ada di bagian Kisah Kita');
   assert.match(await page.locator('#game-cta-note').textContent(), /mengetahui kisah cinta Rahmad dan Renata/);
   assert.match(await page.locator('#invitation-play-game').textContent(), /Mainkan Game/);
   const ctaAnimation = await page.locator('#invitation-play-game').evaluate(el => getComputedStyle(el, '::after').animationName);
   assert.notEqual(ctaAnimation, 'none', 'Tombol Mainkan Game harus memiliki animasi bergerak');
-  assert.equal(await page.locator('.gallery-item').count(), 6, 'Galeri harus memuat enam kenangan');
+  const expectedPhotos = await page.evaluate(() => (window.PHOTO_LIST || []).length);
+  assert.equal(await page.locator('.gallery-item').count(), Math.max(6, expectedPhotos), 'Galeri menampilkan semua slot kenangan');
+  assert.equal(await page.locator('.gallery-photo').count(), expectedPhotos, 'Semua foto asli tampil di galeri');
+  assert.notEqual(await page.locator('.gallery-item').first().evaluate(el => getComputedStyle(el).transform), 'none', 'Galeri memakai bingkai polaroid');
   const portraitInk = await page.evaluate(() => {
     const canvas = document.querySelector('.bride-card canvas');
     const data = canvas.getContext('2d').getImageData(0, 0, 64, 64).data;
@@ -423,6 +428,11 @@ try {
   report('Form RSVP kehadiran dan buku tamu gabungan database + lokal bekerja');
   await page.evaluate(() => localStorage.removeItem('seberang-cerita-kita:rsvp-v1'));
   assert.equal(await page.locator('[data-action="invitation-enter"]').count(), 0, 'Tombol Mainkan Kisahnya di akhir halaman harus dihapus');
+  assert.equal(await page.locator('.invitation-section').last().getAttribute('aria-labelledby'), 'inv-closing-heading', 'Penutup menjadi bagian terakhir undangan');
+  assert.match(await page.locator('#inv-closing-heading').textContent(), /Terima Kasih/, 'Undangan ditutup dengan ucapan terima kasih');
+  assert.match(await page.locator('#invitation-closing-text').textContent(), /Sampai bertemu di hari bahagia kami/);
+  assert.match(await page.locator('#invitation-sign-names').textContent(), /Rahmad & Renata/, 'Tanda tangan mempelai memakai nama dari config');
+  assert.match(await page.locator('#invitation-closing-hashtag').textContent(), /#RahmadDanRenata/, 'Hashtag undangan tampil di penutup');
   report('Undangan pernikahan lengkap: mempelai, tombol game, galeri, dan RSVP lokal');
   await page.locator('#invitation-play-game').click();
   await page.locator('#invitation-overlay').waitFor({ state: 'hidden' });

@@ -28,6 +28,7 @@ Judul di atas adalah usulan. Sumber dasar cerita: `story.md`, yang tetap disimpa
 - **Revisi RSVP dari Anda:** formulir memakai konfirmasi kehadiran (Hadir / Masih Ragu / Tidak Hadir, label dari config) + nama + ucapan; data masuk ke Firebase Realtime Database (project `wedding-cart-15ec7`, path `rsvp`) dan daftar ucapan menjadi buku tamu bersama. Tanpa internet atau sebelum rules terpasang, ucapan tetap tersimpan lokal di browser.
 - **Revisi tampilan dari Anda:** tampilan babak yang kadang memanjang/kadang terpotong dibuat dinamis — konten panjang menggulir di dalam stage 16:9 (tidak terpotong), ditambah tips **Putar HP** di ponsel potret agar tampilan lebih lega.
 - **Revisi broadcast dari Anda:** undangan dibantu panel `broadcast.html` (template chat `{NAMA}`/`{LINK}` dari config, link personal `?to=` yang menyapa tamu dan mengisi awal RSVP, daftar tamu + kirim WA, ekspor CSV) — meniru `BroadcastPanel.jsx` milik Anda dengan penyimpanan lokal agar nomor HP tamu tidak diunggah.
+- **Revisi galeri dari Anda:** galeri memakai bingkai polaroid polos tanpa keterangan;7 foto asli dari `assets/foto/` tampil otomatis (manifest dibuat `npm run export:assets`) dengan fallback scene game.
 
 Detail mini-game dan pilihan dialog di atas adalah mekanik permainan yang Anda inginkan, bukan tambahan klaim tentang kejadian asli.
 
