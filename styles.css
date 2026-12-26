@@ -41,7 +41,6 @@ button:disabled:active{transform:none}
 .invitation-title{font:600 38px/1.12 var(--font-pixel);color:var(--forest);letter-spacing:-1px;margin:6px 0 6px}
 .invitation-title span{color:var(--rose)}
 .invitation-subtitle{margin:0 0 10px;font-size:15px;font-weight:800;color:var(--rose-dark)}
-.invitation-text{margin:0 auto 14px;max-width:46ch;font-size:14px;line-height:1.6;color:var(--muted)}
 .invitation-meta{display:flex;flex-direction:column;gap:2px;margin:0 0 16px;padding:10px 12px;background:var(--sage);border:1px solid var(--border);border-radius:var(--radius)}
 .invitation-meta span{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
 .invitation-meta strong{font:600 18px/1.3 var(--font-pixel);color:var(--forest)}
@@ -95,7 +94,6 @@ button:disabled:active{transform:none}
 .wish-attendance[data-attendance="ragu"]{background:var(--cream);color:var(--ink)}
 .wish-attendance[data-attendance="tidak"]{background:var(--rose-soft);color:var(--rose-dark)}
 .wish-text{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
-.invitation-hint{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--muted);text-align:center}
 .bride-parents{display:block;margin-top:3px;font-size:12px;line-height:1.4;color:var(--ink)}
 .event-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .event-card{display:grid;gap:4px;align-content:start;padding:12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--blue-soft);text-align:left}

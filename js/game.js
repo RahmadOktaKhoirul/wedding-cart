@@ -981,7 +981,6 @@
       };
       setText('#invitation-open-label', ui.gateButton);
       setText('#invitation-skip-label', ui.gateSkip);
-      setText('#invitation-hint', ui.gateHint);
       setText('#invitation-play-label', (ui.buttons || {}).trailer);
       const couple = config.couple || {};
       const groom = couple.groom || {};
