@@ -18,7 +18,8 @@
 | Visual gerbang beratap, pos jaga, pagar, lampu, rambu, palang merah-putih | Referensi pengguna `D:\Code\wedflixku\docs\3.jpeg` | tinggi | Detail sesuai referensi, aset pixel art orisinal | Scene gerbang dan kedatangan bus |
 | Percakapan lamaran menutupi karakter dan diminta dipindahkan | Permintaan terbaru pengguna | tinggi | Tata letak baru agar Rahmad dan Renata tetap terlihat | Babak lamaran |
 | Game dibungkus undangan digital pernikahan bertema sama | Permintaan pengguna | tinggi | Wrapper fiktif; mempelai, tombol game, galeri, RSVP lokal | Layar pembuka game |
-| Nama mempelai Rahmad & Renata, orang tua, jadwal akad/resepsi, alamat, rekening hadiah, WhatsApp, label undangan | File `config.js` yang diberikan pengguna | tinggi | Data asli dari config; foto tidak ada di proyek dan musik luar jaringan sehingga tidak dipakai | Undangan digital |
+| Nama mempelai Rahmad & Renata, orang tua, jadwal akad/resepsi, alamat, rekening hadiah, label undangan | File `config.js` yang diberikan pengguna | tinggi | Data asli dari config; foto tidak ada di proyek dan musik luar jaringan sehingga tidak dipakai | Undangan digital |
+| Ornamen bergerak (amplop mengangguk, hati bergoyang) + penghapusan tombol WhatsApp hadiah | Permintaan terbaru pengguna | tinggi | reduced-motion menghormati; hadiah kini rekening + Salin saja | Undangan |
 | Dua pilihan chat dengan respons Renata | Revisi pengguna di `story-draft.md` | tinggi | Dua pilihan chat, respons berbeda | Babak kucing |
 | Lamaran diterima Renata | Revisi pengguna di `story-draft.md` | tinggi | Renata menerima lamaran | Akhir cerita |
 | Urutan bus lalu kapal | Urutan babak draf | asumsi | Rancangan sementara | Adegan perjalanan |

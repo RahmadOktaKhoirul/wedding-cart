@@ -450,9 +450,8 @@ window.WEDDFLIX = {
   gift: {
     note: "Doa restu Anda adalah hadiah terindah. Namun jika ingin memberi tanda kasih, Anda dapat mengirimkannya melalui:",
     accounts: [
-      { bank: "BCA", accountNumber: "0640842571", holder: "RENATA", logo: "/assets/bank-bca.png" },
-      { bank: "BRI", accountNumber: "035701183764500", holder: "RAHMAD", logo: "/assets/bank-bri.png" },
-      { bank: "BNI", accountNumber: "227444687", holder: "ARIS HARYONO", logo: "/assets/bank-bni.png" },
+      { bank: "BCA", accountNumber: "0640842571", holder: "RENATA PUTRI ANDRIANI", logo: "/assets/bank-bca.png" },
+      { bank: "BRI", accountNumber: "035701183764500", holder: "RAHMAD OKTA KHOIRUL", logo: "/assets/bank-bri.png" },
     ],
     ewallet: [],
   },

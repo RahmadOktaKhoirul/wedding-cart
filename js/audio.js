@@ -14,6 +14,9 @@
       catch (_) { this.available = false; }
       this._unlockAttached = false;
       this.attachUnlock();
+      // Coba langsung; browser yang mengizinkan autoplay langsung berbunyi tanpa sentuhan,
+      // browser ketat tetap menunggu sentuhan pertama lewat listener di atas.
+      this.ensureContext();
     }
     attachUnlock() {
       if (this._unlockAttached || !root.document) return;
@@ -84,8 +87,8 @@
       if (this.clock >= 0.9) {
         this.clock -= 0.9;
         const frequency = this.melody[this.note % this.melody.length];
-        this.tone(frequency, 1.2, 0.09, 0, 'sine');
-        if (this.note % 4 === 0) this.tone(261.63, 1.7, 0.045, 0, 'triangle');
+        this.tone(frequency, 1.2, 0.12, 0, 'sine');
+        if (this.note % 4 === 0) this.tone(261.63, 1.7, 0.06, 0, 'triangle');
         this.note += 1;
       }
     }

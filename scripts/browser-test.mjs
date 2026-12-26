@@ -353,10 +353,15 @@ try {
   assert.equal(await page.locator('#invitation-overlay').isVisible(), true, 'Undangan pernikahan harus tampil saat game dibuka');
   assert.match(await page.locator('.invitation-title').textContent(), /Rahmad.*Renata/);
   assert.match(await page.locator('.invitation-subtitle').textContent(), /mengundang Anda/);
+  assert.notEqual(await page.evaluate(() => getComputedStyle(document.getElementById('invitation-canvas')).animationName), 'none', 'Amplop beranimasi goyang');
+  assert.notEqual(await page.evaluate(() => getComputedStyle(document.querySelector('.title-heart')).animationName), 'none', 'Hati di judul beranimasi');
   await noOverflow(page);
   await screenshot(page, 'undangan-desktop');
   await page.locator('#invitation-open').click();
   assert.equal(await page.locator('#invitation-letter').isVisible(), true, 'Isi undangan harus muncul setelah amplop dibuka');
+  // Backsound undangan: konteks audio aktif dan melodi berjalan sejak halaman dibuka
+  await page.waitForFunction(() => window.GameApp.audio.context && window.GameApp.audio.context.state === 'running', null, { timeout: 4000 });
+  await page.waitForFunction(() => window.GameApp.audio.enabled && window.GameApp.audio.clock > 0.5, null, { timeout: 4000 });
   assert.equal(await page.locator('.invitation-section').count(), 8, 'Undangan lengkap harus memiliki delapan bagian: pembuka, mempelai, acara, kisah, galeri, RSVP, amplop, dan penutup');
   assert.match(await page.locator('#inv-opening-heading').textContent(), /Sepatah Kata/, 'Sapaan pembuka menjadi bagian pertama surat');
   assert.match(await page.locator('#invitation-opening-text').textContent(), /membuka undangan ini/);
@@ -395,21 +400,24 @@ try {
   assert.match(eventText, /Jl\. Giok 2 Blok DC No\. 08, Kota Baru Driyorejo, Gresik/);
   assert.equal(await page.locator('.event-map').count(), 2, 'Tautan peta harus tersedia');
   assert.match(await page.locator('.event-map').first().getAttribute('href'), /maps\.app\.goo\.gl/);
-  assert.equal(await page.locator('.gift-row').count(), 3, 'Tiga rekening hadiah harus tampil');
+  const expectedGift = await page.evaluate(() => {
+    const gift = window.WEDDFLIX.gift || {};
+    return [...(gift.accounts || []), ...(gift.ewallet || [])];
+  });
+  assert.equal(await page.locator('.gift-row').count(), expectedGift.length, 'Semua rekening hadiah harus tampil');
   const giftText = await page.locator('#gift-list').textContent();
-  assert.match(giftText, /0640842571/);
-  assert.match(giftText, /035701183764500/);
-  assert.match(giftText, /227444687/);
-  assert.match(giftText, /ARIS HARYONO/);
-  assert.equal(await page.locator('.gift-logo').count(), 3, 'Logo bank harus tampil');
+  expectedGift.forEach(row => {
+    assert.ok(giftText.includes(row.accountNumber), `Nomor ${row.bank} harus tampil`);
+    assert.ok(giftText.includes(row.holder), `Pemilik ${row.bank} harus tampil`);
+  });
+  assert.equal(await page.locator('.gift-logo').count(), expectedGift.filter(row => row.logo).length, 'Logo bank harus tampil');
   const logosLoaded = await page.evaluate(() => [...document.querySelectorAll('.gift-logo')].every(img => img.complete && img.naturalWidth > 0));
   assert.ok(logosLoaded, 'Semua logo bank harus termuat');
-  assert.match(await page.locator('#gift-whatsapp').getAttribute('href'), /^https:\/\/wa\.me\/6281234567890/);
   assert.match(await page.locator('#invitation-skip-label').textContent(), /Lewati Intro/);
   await page.locator('.gift-copy').first().click();
   await page.waitForFunction(() => (document.getElementById('copy-feedback')?.textContent || '').length > 0, null, { timeout: 5000 });
   assert.match(await page.locator('#copy-feedback').textContent(), /tersalin/i);
-  report('Data config tampil: jadwal akad/resepsi, peta, amplop digital, dan WhatsApp');
+  report('Data config tampil: jadwal akad/resepsi, peta, dan amplop digital');
   assert.match(await page.locator('#rsvp-note').textContent(), /browser ini saja/, 'Tanpa koneksi database, catatan harus jujur (lokal)');
   assert.equal(await page.locator('.attendance-chip input[type="radio"]').count(), 3, 'Form harus punya tiga pilihan kehadiran');
   await page.locator('#rsvp-name').fill('Tamu Pixel');

@@ -1009,7 +1009,11 @@
         const amp = document.createElement('span');
         amp.setAttribute('aria-hidden', 'true');
         amp.textContent = '&';
-        title.append(document.createTextNode(`${groom.short} `), amp, document.createTextNode(` ${bride.short}`));
+        const heart = document.createElement('span');
+        heart.className = 'title-heart';
+        heart.setAttribute('aria-hidden', 'true');
+        heart.textContent = '♥';
+        title.append(document.createTextNode(`${groom.short} `), amp, document.createTextNode(` ${bride.short} `), heart);
       }
       setText('#groom-name', groom.name);
       setText('#groom-parents', groom.parents);
@@ -1144,14 +1148,6 @@
           item.append(bankLine, number, holder, copy);
           list.append(item);
         });
-      }
-      const whatsapp = document.getElementById('gift-whatsapp');
-      if (whatsapp && rsvpConfig && rsvpConfig.whatsapp) {
-        const digits = String(rsvpConfig.whatsapp).replace(/\D/g, '');
-        whatsapp.href = `https://wa.me/${digits}?text=${encodeURIComponent('Selamat menempuh hidup baru! Semoga bahagia selalu untuk kalian berdua.')}`;
-        const label = document.getElementById('gift-whatsapp-label');
-        if (label && buttons && buttons.whatsapp) label.textContent = buttons.whatsapp;
-        whatsapp.hidden = false;
       }
       section.hidden = false;
     }

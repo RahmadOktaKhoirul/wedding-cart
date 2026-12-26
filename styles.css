@@ -36,7 +36,8 @@ button:disabled:active{transform:none}
 .invitation-card{position:relative;width:min(660px,100%);margin:auto;background:var(--surface);border:2px solid var(--forest);border-radius:var(--radius);box-shadow:0 4px 0 var(--shadow),0 16px 48px rgba(47,73,58,.16);padding:26px 28px 28px;text-align:center;animation:panel-in 280ms var(--ease-out)}
 .invitation-card::before{content:"";position:absolute;inset:7px;border:1px dashed var(--rose);border-radius:4px;pointer-events:none}
 .invitation-eyebrow{position:relative;margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.22em;color:var(--rose-dark)}
-#invitation-canvas{position:relative;display:block;width:min(300px,72vw);height:auto;margin:0 auto;image-rendering:pixelated}
+#invitation-canvas{position:relative;display:block;width:min(300px,72vw);height:auto;margin:0 auto;image-rendering:pixelated;animation:envelope-bob 4s ease-in-out infinite}
+@keyframes envelope-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .invitation-intro,.invitation-letter{position:relative}
 .invitation-title{font:600 38px/1.12 var(--font-pixel);color:var(--forest);letter-spacing:-1px;margin:6px 0 6px}
 .invitation-title span{color:var(--rose)}
@@ -64,7 +65,9 @@ button:disabled:active{transform:none}
 .invitation-opening .invitation-section-title,.invitation-closing .invitation-section-title{display:inline-block;padding-left:0;border-left:0}
 .invitation-opening .invitation-section-title::before,.invitation-closing .invitation-section-title::before{content:"♥ ";color:var(--rose)}
 .invitation-greeting{margin:0;font-size:14px;line-height:1.75;color:var(--ink)}
-.invitation-ornament{margin:12px 0 0;color:var(--rose);font-size:12px;letter-spacing:.45em}
+.invitation-ornament{margin:12px 0 0;color:var(--rose);font-size:12px;letter-spacing:.45em;animation:invitation-float 3.6s ease-in-out infinite}
+.orn-gold{color:var(--gold)}
+.title-heart{display:inline-block;margin-left:6px;font-size:16px;color:var(--rose);vertical-align:middle;animation:invitation-float 2.6s ease-in-out infinite}
 .invitation-closing-lead{margin:16px 0 0;font-size:13px;color:var(--muted)}
 .invitation-closing-sign{margin:4px 0 0}
 .invitation-closing-sign strong{font:600 20px/1.3 var(--font-pixel);color:var(--forest)}
@@ -130,7 +133,6 @@ button:disabled:active{transform:none}
 .gift-holder{grid-column:1;grid-row:3;font-size:12px;color:var(--ink)}
 .gift-copy{grid-column:2;grid-row:1 / span 3;min-height:44px;padding:8px 14px;border:1px solid var(--forest);border-radius:var(--radius);background:var(--surface);color:var(--forest);font-size:13px;font-weight:800;cursor:pointer}
 .gift-copy:hover{background:var(--cream)}
-#gift-whatsapp{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;margin-top:12px;padding:10px 16px;text-decoration:none}
 #copy-feedback{min-height:18px;margin-top:8px}
 .invitation-guest{position:relative;margin:4px 0 8px;font-size:14px;font-weight:800;color:var(--rose-dark);letter-spacing:.02em}
 .broadcast-body{min-height:100vh;background:radial-gradient(circle at 50% 0%,#FFF8EC 0%,var(--rose-soft) 100%);color:var(--ink);font-family:var(--font-body)}

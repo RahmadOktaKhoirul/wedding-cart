@@ -158,7 +158,7 @@ const fotoDir = resolve(root, 'assets/foto');
 if (existsSync(fotoDir)) {
   const usedTitles = new Set(galleryPhotos.map(photo => photo.title).filter(Boolean));
   let titleCursor = 0;
-  const files = readdirSync(fotoDir).filter(name => /\.(jpe?g|png|webp)$/i.test(name)).sort();
+  const files = readdirSync(fotoDir).filter(name => /\.(jpe?g|png|webp)$/i.test(name)).sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
   for (const name of files) {
     const src = `assets/foto/${name}`;
     if (seenSources.has(src)) continue;
