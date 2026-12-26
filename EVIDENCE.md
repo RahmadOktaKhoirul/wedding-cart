@@ -25,6 +25,7 @@
 | Desa tepi selat sebagai tempat pertemuan | Belum diberikan | asumsi visual | Lokasi fiktif dalam prototipe | Background dan pertemuan |
 | Wajah tokoh, dekorasi kamar, detail wajah kucing | Belum diberikan | asumsi visual | Dekorasi fiktif dan stilasi pixel art | Background kamar dan potret |
 | Dialog chat, pertemuan, dan lamaran | Belum diberikan | fiktif | Dialog draf untuk prototipe | Percakapan game |
-| RSVP kehadiran + ucapan tersimpan di Firebase Firestore (project `wedding-cart-15ec7`, koleksi `rsvp`) dengan fallback lokal | Konfigurasi Firebase dari pengguna | tinggi | SDK dimuat lazy saat online; offline atau rules gagal tetap jalan | Database RSVP |
+| RSVP kehadiran + ucapan tersimpan di Firebase Realtime Database (project `wedding-cart-15ec7`, path `rsvp`, region `asia-southeast1`) dengan fallback lokal | Konfigurasi Firebase dari pengguna | tinggi | SDK dimuat lazy saat online; offline atau rules gagal tetap jalan | Database RSVP |
+| Tampilan babak dinamis (overlay menggulir, tidak terpotong) + tips Putar HP di ponsel potret | Permintaan terbaru pengguna | tinggi | `overflow:auto` + `safe center`; tips bisa ditutup dan diingat | Tampilan game |
 | Fitur broadcast & template chat ditiru dari `D:\Code\undanganku\src\components\BroadcastPanel.jsx` milik pengguna | Referensi kode pengguna | tinggi | Disesuaikan ke vanilla JS + tema undangan; data tamu lokal, tanpa unggah nomor HP | Panel broadcast |
 | Rating, jumlah pengguna, testimoni, harga | Tidak diberikan | tidak ada | Tidak digunakan | Tidak digunakan |

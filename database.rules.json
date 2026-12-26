@@ -1,0 +1,11 @@
+{
+  "rules": {
+    "rsvp": {
+      ".read": true,
+      "$wishId": {
+        ".write": true,
+        ".validate": "newData.hasChildren(['name','message','attendance','createdAt','source']) && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 40 && newData.child('message').isString() && newData.child('message').val().length <= 240 && newData.child('attendance').matches('^(hadir|ragu|tidak)$') && newData.child('createdAt').isNumber() && newData.child('source').matches('^invitation$')"
+      }
+    }
+  }
+}

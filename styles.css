@@ -200,7 +200,7 @@ button:disabled:active{transform:none}
 .game-stage{position:relative;width:100%;aspect-ratio:16/9;background:var(--sage);overflow:hidden;isolation:isolate}
 #game-canvas{position:absolute;inset:0;display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:none}
 #game-canvas:focus-visible{outline-offset:-5px}
-.stage-overlay{position:absolute;inset:0;z-index:3;pointer-events:none}
+.stage-overlay{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:auto}
 .stage-overlay>*{pointer-events:auto}
 .scene-hud{position:absolute;left:14px;right:14px;top:14px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;z-index:2;pointer-events:none}
 .scene-chip{background:var(--surface);border:1px solid var(--forest);border-radius:var(--radius);padding:7px 12px;font-size:13px;font-weight:800;color:var(--forest);box-shadow:0 2px 0 var(--shadow)}
@@ -223,10 +223,14 @@ button:disabled:active{transform:none}
 .heart-counter .filled{color:var(--rose)}
 .objective-banner{max-width:calc(100% - 20px);background:var(--surface);border:1px solid var(--forest);border-radius:var(--radius);padding:8px 12px;font-size:13px;font-weight:700;color:var(--forest);box-shadow:0 2px 0 var(--shadow);line-height:1.4}
 .interaction-hint{position:absolute;z-index:4;left:50%;bottom:14px;transform:translateX(-50%);display:inline-flex;align-items:center;justify-content:center;gap:9px;max-width:calc(100% - 28px);background:var(--surface);border:2px solid var(--forest);border-radius:var(--radius);color:var(--forest);min-height:44px;padding:8px 14px;font-weight:800;font-size:14px;box-shadow:0 3px 0 var(--shadow)}
+.rotate-tip{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:6px;max-width:calc(100% - 20px);min-height:44px;padding:4px 4px 4px 12px;background:var(--forest);color:var(--surface);border-radius:var(--radius);box-shadow:0 3px 0 var(--shadow);font-size:12px;font-weight:700;line-height:1.35}
+.rotate-tip span{min-width:0}
+.rotate-tip button{display:grid;place-items:center;width:44px;height:44px;flex:none;border:1px solid rgba(255,255,255,.45);border-radius:6px;background:transparent;color:var(--surface);font-size:15px;font-weight:800;cursor:pointer}
+.rotate-tip button:hover{background:rgba(255,255,255,.14)}
 .interaction-hint:active{transform:translateX(-50%) translateY(1px)!important}
 .interaction-hint:hover{background:var(--cream)}
 .scene-toast{position:absolute;z-index:5;top:65px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);background:var(--forest);color:var(--surface);border:1px solid var(--surface);border-radius:var(--radius);padding:8px 14px;font-size:13px;font-weight:700;text-align:center;animation:toast-in 200ms var(--ease-out)}
-.menu-overlay{display:flex;align-items:center;padding:22px}
+.menu-overlay{display:flex;align-items:center;align-items:safe center;padding:22px}
 .menu-card{width:49%;margin-left:2%;padding:27px;background:var(--surface);border:2px solid var(--forest);border-radius:var(--radius);box-shadow:0 5px 0 #D7D4C5,0 10px 30px #2F493A18;animation:panel-in 280ms var(--ease-out)}
 .menu-eyebrow{display:flex;align-items:center;gap:7px;color:var(--rose-dark);font-size:12px;font-weight:800;letter-spacing:.12em;margin-bottom:10px}
 .menu-eyebrow .icon{width:13px;height:13px}
@@ -243,13 +247,13 @@ button:disabled:active{transform:none}
 .button-block{width:100%}
 .menu-save-note{font-size:12px;color:var(--muted);margin:12px 0 0;display:flex;align-items:center;gap:6px}
 .menu-save-note .icon{width:13px;height:13px;color:var(--forest)}
-.intro-overlay{display:flex;align-items:center;justify-content:center;padding:22px;background:#2F493A14}
+.intro-overlay{display:flex;align-items:center;align-items:safe center;justify-content:center;justify-content:safe center;padding:22px;background:#2F493A14}
 .intro-card{width:min(460px,90%);background:var(--surface);border:2px solid var(--forest);border-radius:var(--radius);box-shadow:0 4px 0 var(--shadow);padding:22px;animation:panel-in 280ms var(--ease-out)}
 .intro-card h2{font:600 29px/1.2 var(--font-pixel);color:var(--forest);margin:0 0 12px}
 .intro-card p{font-size:15px;line-height:1.55;margin:0 0 16px}
 .intro-objective{background:var(--sage);border-left:3px solid var(--forest);padding:10px 12px;font-size:14px;line-height:1.5;margin:0 0 18px}
-.dialog-overlay{display:flex;align-items:flex-end;padding:16px}
-.proposal-stage .dialog-overlay{align-items:center;justify-content:flex-start;padding:18px}
+.dialog-overlay{display:flex;align-items:flex-end;align-items:safe flex-end;padding:16px}
+.proposal-stage .dialog-overlay{align-items:center;align-items:safe center;justify-content:flex-start;padding:18px}
 .dialog-panel{width:100%;display:grid;grid-template-columns:76px minmax(0,1fr);gap:15px;background:var(--surface);border:2px solid var(--forest);border-radius:var(--radius);box-shadow:0 4px 0 var(--shadow);padding:16px;animation:panel-in 280ms var(--ease-out)}
 .proposal-stage .dialog-panel{width:46%;min-width:0;grid-template-columns:64px minmax(0,1fr);gap:13px;padding:15px}
 .proposal-stage .dialog-portrait{width:64px;height:64px}
@@ -265,7 +269,7 @@ button:disabled:active{transform:none}
 .choice-letter{display:grid;place-items:center;width:26px;height:26px;flex-shrink:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);font:600 17px/1 var(--font-pixel);color:var(--forest)}
 .choice-list.rose-choices .choice-button{background:var(--rose-soft);color:var(--rose-dark)}
 .choice-list.rose-choices .choice-button:hover{background:var(--cream);border-color:var(--rose)}
-.chat-overlay{display:flex;align-items:center;justify-content:center;padding:15px}
+.chat-overlay{display:flex;align-items:center;align-items:safe center;justify-content:center;justify-content:safe center;padding:15px}
 .chat-panel{width:min(450px,94%);max-height:100%;overflow:auto;overscroll-behavior:contain;background:var(--surface);border:2px solid var(--forest);border-radius:var(--radius);box-shadow:0 4px 0 var(--shadow);padding:14px 16px;animation:panel-in 280ms var(--ease-out)}
 .chat-room-stage .chat-panel{width:min(420px,56%)}
 .room-labels{display:flex;justify-content:space-between;gap:12px;width:100%}
@@ -315,7 +319,7 @@ button:disabled:active{transform:none}
 .room-walk-tip{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--forest);border-radius:var(--radius);padding:7px 12px;font-size:13px;font-weight:700;box-shadow:0 2px 0 var(--shadow)}
 .room-walk-tip .secondary-button{font-size:12px;padding:8px 10px;min-height:44px}
 .room-explore-stage .interaction-hint{bottom:70px}
-.complete-overlay{display:flex;align-items:center;justify-content:center;padding:22px;background:#2F493A2B}
+.complete-overlay{display:flex;align-items:center;align-items:safe center;justify-content:center;justify-content:safe center;padding:22px;background:#2F493A2B}
 .complete-card{width:min(420px,90%);background:var(--surface);border:2px solid var(--forest);border-radius:var(--radius);box-shadow:0 4px 0 var(--shadow);text-align:center;padding:23px;animation:panel-in 280ms var(--ease-out)}
 .complete-mark{display:grid;place-items:center;width:44px;height:44px;background:var(--rose-soft);border:1px solid var(--rose);border-radius:var(--radius);color:var(--rose);margin:0 auto 13px}
 .complete-mark .icon{width:23px;height:23px}
@@ -433,7 +437,7 @@ button:disabled:active{transform:none}
 .notes-section li{margin-bottom:6px}
 .reset-section{border-top:1px solid var(--border);padding-top:16px;margin-top:20px}
 .reset-section p{font-size:14px;color:var(--muted)}
-.pause-overlay{display:flex;align-items:center;justify-content:center;padding:20px;background:#2F493A33}
+.pause-overlay{display:flex;align-items:center;align-items:safe center;justify-content:center;justify-content:safe center;padding:20px;background:#2F493A33}
 .pause-card{background:var(--surface);border:2px solid var(--forest);border-radius:var(--radius);box-shadow:0 4px 0 var(--shadow);padding:23px;width:min(350px,90%);text-align:center}
 .pause-card h2{font:600 34px/1.2 var(--font-pixel);color:var(--forest);margin:0 0 9px}
 .pause-card p{font-size:15px;margin:0 0 18px}

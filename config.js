@@ -461,11 +461,11 @@ window.WEDDFLIX = {
       apiKey: "AIzaSyCe1CsLCLQU0fj1hpB8s3p4kY7xPZgCXIo",
       authDomain: "wedding-cart-15ec7.firebaseapp.com",
       projectId: "wedding-cart-15ec7",
+      databaseURL: "https://wedding-cart-15ec7-default-rtdb.asia-southeast1.firebasedatabase.app",
       storageBucket: "wedding-cart-15ec7.firebasestorage.app",
       messagingSenderId: "273182207813",
       appId: "1:273182207813:web:9abc343cb4a5a25556d82c",
     },
-    collection: "rsvp",
     seedGuests: [
       { name: "Dimas & Keluarga", status: "hadir", message: "Selamat menempuh hidup baru! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.", time: "2 jam lalu" },
       { name: "Anisa Putri", status: "hadir", message: "Akhirnya!! Bahagia selalu untuk kalian berdua. Sampai jumpa di hari H!", time: "5 jam lalu" },

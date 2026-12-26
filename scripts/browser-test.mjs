@@ -414,9 +414,9 @@ try {
   assert.equal(wishStored.length, 1, 'Ucapan harus tersimpan di browser');
   assert.equal(wishStored[0].attendance, 'hadir', 'Status kehadiran harus ikut tersimpan');
   await screenshot(page, 'undangan-rsvp-desktop');
-  await page.evaluate(() => { window.GameApp.cloudWishes = [{ name: 'Tamu Database', attendance: 'ragu', message: 'Ucapan dari Firestore', createdAt: Date.now() }]; window.GameApp.renderWishes(); });
+  await page.evaluate(() => { window.GameApp.cloudWishes = [{ name: 'Tamu Database', attendance: 'ragu', message: 'Ucapan dari Database', createdAt: Date.now() }]; window.GameApp.renderWishes(); });
   assert.equal(await page.locator('.wish-item').count(), 2, 'Buku tamu menggabungkan database dan lokal');
-  assert.match(await page.locator('#wish-list').textContent(), /Ucapan dari Firestore/);
+  assert.match(await page.locator('#wish-list').textContent(), /Ucapan dari Database/);
   assert.match(await page.locator('.wish-attendance[data-attendance="ragu"]').textContent(), /Masih Ragu/);
   await page.evaluate(() => { window.GameApp.cloudWishes = []; window.GameApp.renderWishes(); });
   assert.equal(await page.locator('.wish-item').count(), 1, 'Kembali ke ucapan lokal saja');
@@ -475,6 +475,8 @@ try {
   assert.equal((await state(page)).phase, 'chat-first');
   await screenshot(page, 'chat-desktop');
   await assertChatRooms(page);
+  assert.equal(await page.locator('#rotate-tip').isHidden(), true, 'Tips putar HP tidak muncul di desktop');
+  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.chat-overlay')).overflowY), 'auto', 'Overlay babak panjang harus menggulir, tidak terpotong');
   report('Rahmad di kamar kiri dan Renata di kamar kanan terlihat tanpa tertutup panel chat');
   report('Panduan, album kosong, dan mulai dari album bekerja');
 
@@ -521,6 +523,9 @@ try {
   assert.ok(Math.abs(mobileMenuBox.width / mobileMenuBox.height - 16 / 9) < 0.03, 'Canvas menu harus mempertahankan rasio 16:9');
   await screenshot(mobile, 'menu-mobile');
   await clickAction(mobile, 'new');
+  assert.equal(await mobile.locator('#rotate-tip').isVisible(), true, 'Tips putar HP tampil di ponsel potret');
+  await mobile.locator('#rotate-tip-close').click();
+  await mobile.locator('#rotate-tip').waitFor({ state: 'hidden' });
   await screenshot(mobile, 'chat-mobile');
   await noOverflow(mobile);
   await assertChatRooms(mobile);

@@ -9,6 +9,7 @@
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const movementPhases = new Set(['meet-walk', 'room-explore']);
   const RSVP_SAVE_KEY = 'seberang-cerita-kita:rsvp-v1';
+  const ROTATE_TIP_KEY = 'seberang-cerita-kita:rotate-tip';
 
   class StoryGameApp {
     constructor() {
@@ -153,6 +154,11 @@
         const button = event.target.closest('button[data-copy]');
         if (button) this.handleGiftCopy(button);
       });
+      document.getElementById('rotate-tip-close')?.addEventListener('click', () => {
+        try { window.localStorage.setItem(ROTATE_TIP_KEY, 'dismissed'); } catch (error) { /* abaikan */ }
+        this.updateRotateTip();
+      });
+      window.matchMedia('(orientation: portrait)').addEventListener('change', () => this.updateRotateTip());
     }
 
     clearInput() { this.keys.clear(); this.touchDirection = null; this.player.moving = false; }
@@ -546,6 +552,7 @@
       pauseButton.hidden = this.mode !== 'playing';
       pauseButton.innerHTML = `${icon(this.paused ? 'play' : 'pause')}<span>${this.paused ? 'Lanjut' : 'Jeda'}</span>`;
       document.getElementById('invitation-back').hidden = this.mode !== 'playing';
+      this.updateRotateTip();
       const description = document.getElementById('control-description');
       if (this.mode === 'menu') {
         description.innerHTML = `<span class="keycap">Enter</span><span>Mulai cerita</span>`;
@@ -659,6 +666,16 @@
       this.toastElement.hidden = false;
       this.toastTimer = (duration || 2200) / 1000;
       this.announce(text);
+    }
+
+    updateRotateTip() {
+      const tip = document.getElementById('rotate-tip');
+      if (!tip) return;
+      let dismissed = false;
+      try { dismissed = window.localStorage.getItem(ROTATE_TIP_KEY) === 'dismissed'; } catch (error) { dismissed = false; }
+      const coarse = window.matchMedia('(pointer: coarse)').matches;
+      const portrait = window.matchMedia('(orientation: portrait)').matches;
+      tip.hidden = !(this.mode === 'playing' && !this.paused && coarse && portrait && !dismissed);
     }
 
     initInvitation() {
@@ -865,9 +882,9 @@
       if (this.rsvpCloudMode !== 'auto') return null;
       const rsvpConfig = (window.WEDDFLIX || {}).rsvp || {};
       const firebaseConfig = rsvpConfig.firebase;
-      if (!firebaseConfig || !firebaseConfig.apiKey || !firebaseConfig.projectId || !rsvpConfig.collection) return null;
+      if (!firebaseConfig || !firebaseConfig.apiKey || !firebaseConfig.projectId || !firebaseConfig.databaseURL) return null;
       if (typeof navigator !== 'undefined' && navigator.onLine === false) return null;
-      return { config: firebaseConfig, collection: rsvpConfig.collection };
+      return { config: firebaseConfig };
     }
 
     ensureFirebase() {
@@ -879,21 +896,17 @@
       const setup = this.rsvpCloudSetup();
       if (!setup) return null;
       try {
-        const [appModule, firestoreModule] = await Promise.all([
+        const [appModule, databaseModule] = await Promise.all([
           import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
-          import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js'),
+          import('https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js'),
         ]);
         const app = appModule.initializeApp(setup.config, 'wedding-rsvp');
-        const db = firestoreModule.getFirestore(app);
+        const db = databaseModule.getDatabase(app, setup.config.databaseURL);
         return {
           db,
-          collectionPath: setup.collection,
-          addDoc: firestoreModule.addDoc,
-          collection: firestoreModule.collection,
-          getDocs: firestoreModule.getDocs,
-          query: firestoreModule.query,
-          orderBy: firestoreModule.orderBy,
-          limit: firestoreModule.limit,
+          ref: databaseModule.ref,
+          onValue: databaseModule.onValue,
+          push: databaseModule.push,
         };
       } catch (error) {
         console.warn('Firebase gagal dimuat; RSVP tetap tersimpan lokal.', error);
@@ -903,34 +916,38 @@
     }
 
     async refreshGuestbook() {
-      if (this.rsvpCloudMode !== 'auto') return;
+      if (this.rsvpCloudMode !== 'auto' || this._rsvpListener) return;
       const firebase = await this.ensureFirebase();
-      if (!firebase) return;
-      try {
-        const q = firebase.query(
-          firebase.collection(firebase.db, firebase.collectionPath),
-          firebase.orderBy('createdAt', 'desc'),
-          firebase.limit(50)
-        );
-        const snapshot = await firebase.getDocs(q);
-        this.cloudWishes = snapshot.docs.map(doc => {
-          const data = doc.data() || {};
-          return {
-            name: String(data.name || '').trim().slice(0, 40),
-            message: String(data.message || '').trim().slice(0, 240),
-            attendance: ['hadir', 'ragu', 'tidak'].includes(data.attendance) ? data.attendance : undefined,
-            createdAt: Number.isFinite(data.createdAt) ? data.createdAt : 0,
-          };
-        }).filter(wish => wish.name && wish.message);
-        this.renderWishes();
-        const note = document.getElementById('rsvp-note');
-        if (note) note.textContent = 'Ucapan dibagikan untuk semua tamu. Mengirim membutuhkan internet.';
-      } catch (error) {
-        console.warn('Gagal memuat buku tamu daring; menampilkan ucapan lokal saja.', error);
-        this.rsvpCloudMode = 'off';
-        this.cloudWishes = [];
-        this.renderWishes();
-      }
+      if (!firebase || this._rsvpListener) return;
+      this._rsvpListener = firebase.onValue(
+        firebase.ref(firebase.db, 'rsvp'),
+        snapshot => {
+          const value = snapshot.val();
+          const list = Array.isArray(value) ? value : (value && typeof value === 'object' ? Object.values(value) : []);
+          this.cloudWishes = list
+            .filter(wish => wish && typeof wish.name === 'string' && typeof wish.message === 'string')
+            .map(wish => ({
+              name: String(wish.name).trim().slice(0, 40),
+              message: String(wish.message).trim().slice(0, 240),
+              attendance: ['hadir', 'ragu', 'tidak'].includes(wish.attendance) ? wish.attendance : undefined,
+              createdAt: Number.isFinite(wish.createdAt) ? wish.createdAt : 0,
+            }))
+            .filter(wish => wish.name && wish.message);
+          this.renderWishes();
+          const note = document.getElementById('rsvp-note');
+          if (note) note.textContent = 'Ucapan dibagikan untuk semua tamu. Mengirim membutuhkan internet.';
+        },
+        error => {
+          console.warn('Gagal memuat buku tamu Realtime Database; menampilkan ucapan lokal saja.', error);
+          this.rsvpCloudMode = 'off';
+          this.cloudWishes = [];
+          if (this._rsvpListener) {
+            try { this._rsvpListener(); } catch (cleanupError) { /* abaikan */ }
+            this._rsvpListener = null;
+          }
+          this.renderWishes();
+        }
+      );
     }
 
     async syncWishToCloud(cloudDoc) {
@@ -938,10 +955,10 @@
       const firebase = await this.ensureFirebase();
       if (!firebase) return false;
       try {
-        await firebase.addDoc(firebase.collection(firebase.db, firebase.collectionPath), cloudDoc);
+        await firebase.push(firebase.ref(firebase.db, 'rsvp'), cloudDoc);
         return true;
       } catch (error) {
-        console.warn('Gagal mengirim ucapan ke database; tetap tersimpan lokal.', error);
+        console.warn('Gagal mengirim ucapan ke Realtime Database; tetap tersimpan lokal.', error);
         this.rsvpCloudMode = 'off';
         return false;
       }
