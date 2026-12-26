@@ -557,7 +557,6 @@
       const pauseButton = document.getElementById('pause-button');
       pauseButton.hidden = this.mode !== 'playing';
       pauseButton.innerHTML = `${icon(this.paused ? 'play' : 'pause')}<span>${this.paused ? 'Lanjut' : 'Jeda'}</span>`;
-      document.getElementById('invitation-back').hidden = this.mode !== 'playing';
       this.updateRotateTip();
       const description = document.getElementById('control-description');
       if (this.mode === 'menu') {
@@ -748,7 +747,6 @@
     }
 
     returnToInvitation() {
-      if (this.mode !== 'playing') return;
       this.reopenInvitation();
     }
 
@@ -1794,6 +1792,8 @@
       if (!this.invitationOpen) {
         this.update(dt);
         this.drawFrame();
+      } else {
+        this.audio.update(dt);
       }
       window.requestAnimationFrame(this.frame);
     }

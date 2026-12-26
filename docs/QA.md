@@ -7,7 +7,7 @@ Lingkungan pengujian: Windows, Node.js 22.20.0, Chrome headless.
 | Pemeriksaan | Hasil |
 | --- | --- |
 | `npm test` | 76 test lulus |
-| `npm run test:browser` | 32 pemeriksaan lulus |
+| `npm run test:browser` | 33 pemeriksaan lulus |
 | `npm run export:assets` | 33 PNG diekspor, ukuran dan rasterisasi diperiksa |
 | Alur desktop 1280px | Keenam babak dimainkan sampai lamaran diterima dan ending |
 | Alur ponsel 375px | Keenam babak dimainkan dengan sentuhan, tanpa scroll horizontal |
@@ -38,7 +38,7 @@ Lingkungan pengujian: Windows, Node.js 22.20.0, Chrome headless.
 - Undangan pernikahan tampil setiap kali game dibuka dan memakai data dari `config.js`: nama & orang tua mempelai (Rahmad Okta Khoirul & Renata Putri Andriani), jadwal akad 13.00–14.00 dan resepsi 15.00–21.00 WIB pada Selasa, 29 Desember 2026 di Gresik beserta tautan peta, label RSVP config, tiga rekening amplop digital (BCA/BRI/BNI, logo + tombol salin), tautan WhatsApp, dan label gerbang (Buka Undangan / Lewati Intro); eyebrow tetap “UNDANGAN PERNIKAHAN”. **Lewati Intro** atau Esc langsung ke menu.
 - Judul bagian **Kisah Kita** tetap tampil; di bawahnya tombol **Mainkan Game** beranimasi (kilau melintas + ikon meluncur + hati melayang, hormati reduced-motion) dan catatan “Mainkan game untuk mengetahui kisah cinta Rahmad dan Renata” dengan nama dari config. Klik tombol menutup undangan lalu langsung memulai game: resume bila ada save, babak baru bila tidak. Label tombol diambil dari `config.ui.buttons.trailer`.
 - Kartu mempelai memakai label **Pengantin Pria** dan **Pengantin Wanita** — label “Pemeran Utama” dari `config.ui.sections` tidak dipakai karena tidak sesuai tema undangan; nama, orang tua, jadwal, alamat, dan no rekening tetap dibaca langsung dari config.
-- Tombol **Mainkan Kisahnya** di akhir undangan dihapus — hanya ada satu tombol main. Tombol **Kembali** (toolbar, tampil saat bermain) membuka undangan kembali dengan game dibekukan di belakang; klik **Mainkan Game** melanjutkan fase yang sama; Esc dari undangan kembali ke game dan fokus jatuh ke canvas.
+- Tombol **Mainkan Kisahnya** di akhir undangan dihapus — hanya ada satu tombol main. Tombol **Kembali** (toolbar, tampil kapan saja di menu/permainan/ending) membuka undangan kembali; dari permainan, game dibekukan di belakang lalu **Mainkan Game** melanjutkan fase yang sama; Esc menutup undangan dan kembali ke tampilan sebelumnya (fokus ke canvas/menu).
 - Audit deploy: semua referensi file relatif dan huruf besar-kecilnya cocok untuk server Linux (uji di `npm test`), serta `dist/` diuji disajikan di subpath `/preview/` (gaya GitHub Pages) tanpa 404 dan tanpa request eksternal.
 - Form RSVP punya tiga pilihan kehadiran yang wajib; payload tervalidasi (`buildRsvpDoc`) dan buku tamu menggabungkan Realtime Database + lokal tanpa duplikat (`mergeWishes`). Mode cloud dipaksa `off` saat pengujian agar deterministik tanpa jaringan; degradasi graceful (config ada, rules gagal → tetap lokal) terverifikasi tanpa error JS.
 - Panel `broadcast.html` teruji: template default dari config (nama mempelai + tanggal 29.12.2026), link personal `?to=`, normalisasi nomor WA ke format 62, simpan/bulk/salin/hapus tamu, serta sapaan “Kepada Yth. …” + prefill RSVP di undangan. `broadcast.html` ikut ter-build, bisa dibuka `file://`, dan lolos uji subpath.

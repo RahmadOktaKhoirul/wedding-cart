@@ -2,7 +2,8 @@
   'use strict';
   class CozyAudio {
     constructor() {
-      this.enabled = false;
+      this.enabled = true;
+      this.volume = 0.6;
       this.paused = false;
       this.context = null;
       this.clock = 0;
@@ -11,6 +12,38 @@
       this.melody = [523.25, 0, 659.25, 783.99, 0, 659.25, 587.33, 0, 523.25, 659.25, 0, 440, 493.88, 0, 587.33, 0];
       try { this.available = !!(root.AudioContext || root.webkitAudioContext); }
       catch (_) { this.available = false; }
+      this._unlockAttached = false;
+      this.attachUnlock();
+    }
+    attachUnlock() {
+      if (this._unlockAttached || !root.document) return;
+      this._unlockAttached = true;
+      const unlock = () => {
+        root.document.removeEventListener('pointerdown', unlock);
+        root.document.removeEventListener('keydown', unlock);
+        root.document.removeEventListener('touchend', unlock);
+        if (!this.enabled) return;
+        this.ensureContext();
+      };
+      root.document.addEventListener('pointerdown', unlock);
+      root.document.addEventListener('keydown', unlock);
+      root.document.addEventListener('touchend', unlock);
+    }
+    async ensureContext() {
+      if (!this.available) return false;
+      try {
+        if (!this.context) {
+          const Context = root.AudioContext || root.webkitAudioContext;
+          this.context = new Context();
+          this.master = this.context.createGain();
+          this.master.gain.value = this.volume;
+          this.master.connect(this.context.destination);
+        }
+        if (this.context.state === 'suspended') await this.context.resume();
+        return this.context.state === 'running';
+      } catch (_) {
+        return false;
+      }
     }
     async setEnabled(value) {
       if (value && !this.available) return false;
@@ -19,22 +52,14 @@
         if (this.master && this.context) this.master.gain.setTargetAtTime(0, this.context.currentTime, 0.1);
         return false;
       }
-      try {
-        if (!this.context) {
-          const Context = root.AudioContext || root.webkitAudioContext;
-          this.context = new Context();
-          this.master = this.context.createGain();
-          this.master.gain.value = 0.3;
-          this.master.connect(this.context.destination);
-        }
-        await this.context.resume();
-        this.master.gain.setTargetAtTime(0.3, this.context.currentTime, 0.1);
-        this.effect('choice');
-        return true;
-      } catch (_) {
+      const ready = await this.ensureContext();
+      if (!ready) {
         this.enabled = false;
         return false;
       }
+      this.master.gain.setTargetAtTime(this.volume, this.context.currentTime, 0.1);
+      this.effect('choice');
+      return true;
     }
     setPaused(value) { this.paused = !!value; }
     tone(frequency, duration, volume, delay, type) {

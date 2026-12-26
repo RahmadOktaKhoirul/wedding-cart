@@ -446,7 +446,12 @@ try {
   await noOverflow(page);
   assert.match(await page.locator('h1').textContent(), /Dari layar/);
   await screenshot(page, 'menu-desktop');
+  await page.locator('#invitation-back').click();
+  await page.locator('#invitation-overlay').waitFor({ state: 'visible' });
+  await page.keyboard.press('Escape');
+  await page.locator('#invitation-overlay').waitFor({ state: 'hidden' });
   report('Menu desktop, aset, dan font dimuat tanpa overflow');
+  report('Tombol kembali ke undangan bisa diakses dari menu');
 
   await page.evaluate(() => {
     const defs = document.querySelector('.icon-definitions');
@@ -458,10 +463,10 @@ try {
   await page.keyboard.press('Enter');
   assert.equal(await page.evaluate(() => document.activeElement.id), 'game-canvas');
   await page.locator('#sound-button').click();
-  await page.waitForFunction(() => document.getElementById('sound-button').getAttribute('aria-pressed') === 'true');
+  await page.waitForFunction(() => document.getElementById('sound-button').getAttribute('aria-pressed') === 'false');
   await page.locator('#sound-button').click();
-  assert.equal(await page.locator('#sound-button').getAttribute('aria-pressed'), 'false');
-  assert.equal(await page.locator('#scene-toast').textContent(), 'Suara dimatikan.');
+  assert.equal(await page.locator('#sound-button').getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('#scene-toast').textContent(), 'Suara suasana aktif.');
   report('Skip link keyboard dan audio on/off bekerja');
 
   await page.locator('#guide-button').click();
@@ -483,6 +488,7 @@ try {
   await desktopJourney(page);
   await noOverflow(page);
   await screenshot(page, 'ending-desktop');
+  assert.equal(await page.locator('#invitation-back').isVisible(), true, 'Tombol kembali ke undangan tersedia di ending');
   report('Enam babak, bus tiga jalur dengan gerbang masuk dari kanan, kapal, pertemuan, dan lamaran diterima');
   report('Jeda bus dan pemulihan progres setelah reload bekerja');
 
@@ -654,6 +660,7 @@ try {
   assert.deepEqual((await state(legacy)).progress.completed, [0, 1]);
   assert.equal(await legacy.evaluate(() => window.GameApp.bus.getGate().visible), false);
   report('Save bus mekanik lama diganti dengan aman tanpa menghapus progres cerita sebelumnya');
+  await legacy.close();
 
   const legacyFerry = await legacyContext.newPage();
   await ready(legacyFerry);
