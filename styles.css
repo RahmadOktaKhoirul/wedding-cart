@@ -117,12 +117,21 @@ button:disabled:active{transform:none}
 .event-card{display:grid;gap:4px;align-content:start;padding:12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--blue-soft);text-align:left}
 .event-card:nth-child(2){background:var(--rose-soft)}
 .event-type{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--forest)}
-.event-date{font:600 16px/1.35 var(--font-pixel);color:var(--forest)}
+.event-date{font-size:17px;font-weight:800;line-height:1.4;color:var(--forest)}
 .event-time{font-size:13px;font-weight:800;color:var(--ink)}
 .event-venue{font-size:14px;font-weight:700;color:var(--ink)}
 .event-address{font-size:12px;line-height:1.45;color:var(--ink)}
 .event-map{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:6px;padding:8px 12px;border:1px solid var(--forest);border-radius:var(--radius);background:var(--surface);color:var(--forest);font-size:13px;font-weight:800;text-decoration:none}
 .event-map:hover{background:var(--sage)}
+.countdown-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.countdown-unit{display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 4px;border:1px solid var(--border);border-radius:var(--radius);background:var(--sage);text-align:center}
+.countdown-unit:nth-child(2){background:var(--blue-soft)}
+.countdown-unit:nth-child(3){background:var(--rose-soft)}
+.countdown-unit:nth-child(4){background:var(--cream)}
+.countdown-unit strong{display:inline-block;min-width:2ch;font:600 26px/1 var(--font-pixel);color:var(--forest)}
+.countdown-unit strong.tick{animation:countdown-pop 300ms ease-out}
+.countdown-unit span{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+@keyframes countdown-pop{0%{transform:scale(1.25)}100%{transform:scale(1)}}
 .gift-note{margin:0 0 10px;font-size:13px;line-height:1.55;color:var(--muted)}
 .gift-list{display:grid;gap:8px}
 .gift-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;background:var(--sage);border:1px solid var(--border);border-radius:var(--radius);padding:9px 11px}

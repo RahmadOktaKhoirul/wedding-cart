@@ -362,7 +362,7 @@ try {
   // Backsound undangan: konteks audio aktif dan melodi berjalan sejak halaman dibuka
   await page.waitForFunction(() => window.GameApp.audio.context && window.GameApp.audio.context.state === 'running', null, { timeout: 4000 });
   await page.waitForFunction(() => window.GameApp.audio.enabled && window.GameApp.audio.clock > 0.5, null, { timeout: 4000 });
-  assert.equal(await page.locator('.invitation-section').count(), 8, 'Undangan lengkap harus memiliki delapan bagian: pembuka, mempelai, acara, kisah, galeri, RSVP, amplop, dan penutup');
+  assert.equal(await page.locator('.invitation-section').count(), 9, 'Undangan lengkap harus memiliki sembilan bagian: pembuka, mempelai, acara, hitung mundur, kisah, galeri, RSVP, amplop, dan penutup');
   assert.match(await page.locator('#inv-opening-heading').textContent(), /Sepatah Kata/, 'Sapaan pembuka menjadi bagian pertama surat');
   assert.match(await page.locator('#invitation-opening-text').textContent(), /membuka undangan ini/);
   assert.match(await page.locator('#inv-game-heading').textContent(), /Kisah Kita/, 'Judul Kisah Kita harus tetap tampil');
@@ -398,6 +398,11 @@ try {
   assert.match(eventText, /13\.00 — 14\.00 WIB/);
   assert.match(eventText, /15\.00 — 21\.00 WIB/);
   assert.match(eventText, /Jl\. Giok 2 Blok DC No\. 08, Kota Baru Driyorejo, Gresik/);
+  assert.doesNotMatch(await page.locator('.event-date').first().evaluate(el => getComputedStyle(el).fontFamily), /Pixelify/i, 'Tanggal akad memakai font normal agar jelas');
+  assert.equal(await page.locator('.countdown-unit').count(), 4, 'Hitung mundur punya empat satuan');
+  assert.equal(await page.locator('#invitation-countdown').getAttribute('data-target'), await page.evaluate(() => window.WEDDFLIX.meta.premiereDate), 'Target hitung mundur diambil dari config');
+  const countdownNumbers = await page.locator('.countdown-unit strong').allTextContents();
+  countdownNumbers.forEach(value => assert.match(value, /^\d+$/, 'Angka hitung mundur harus digit'));
   assert.equal(await page.locator('.event-map').count(), 2, 'Tautan peta harus tersedia');
   assert.match(await page.locator('.event-map').first().getAttribute('href'), /maps\.app\.goo\.gl/);
   const expectedGift = await page.evaluate(() => {

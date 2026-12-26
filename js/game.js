@@ -683,6 +683,34 @@
       tip.hidden = !(this.mode === 'playing' && !this.paused && coarse && portrait && !dismissed);
     }
 
+    updateCountdown() {
+      const box = document.getElementById('invitation-countdown');
+      if (!box || !box.dataset.target) return;
+      const target = Date.parse(box.dataset.target);
+      if (Number.isNaN(target)) return;
+      const diff = Math.max(0, target - Date.now());
+      const values = {
+        days: Math.floor(diff / 86400000),
+        hours: Math.floor(diff / 3600000) % 24,
+        minutes: Math.floor(diff / 60000) % 60,
+        seconds: Math.floor(diff / 1000) % 60,
+      };
+      Object.keys(values).forEach(unit => {
+        const element = box.querySelector(`[data-unit="${unit}"]`);
+        if (!element) return;
+        const next = String(values[unit]).padStart(2, '0');
+        if (element.textContent === next) return;
+        element.textContent = next;
+        element.classList.remove('tick');
+        void element.offsetWidth;
+        element.classList.add('tick');
+      });
+      if (diff === 0) {
+        const note = document.getElementById('countdown-note');
+        if (note) note.textContent = 'Hari bahagia telah tiba! Selamat, Rahmad & Renata ♥';
+      }
+    }
+
     initInvitation() {
       if (!this.invitation) return;
       this.invitationOpen = true;
@@ -693,6 +721,8 @@
       this.applyWeddingConfig();
       this.applyGuestParam();
       this.renderInvitationContent();
+      this.updateCountdown();
+      this._countdownTimer = window.setInterval(() => this.updateCountdown(), 1000);
       window.requestAnimationFrame(() => this.invitation.querySelector('#invitation-open')?.focus({ preventScroll: true }));
     }
 
@@ -1020,6 +1050,13 @@
       setText('#bride-name', bride.name);
       setText('#bride-parents', bride.parents);
       setText('#game-cta-note', `Mainkan game untuk mengetahui kisah cinta ${groom.short} dan ${bride.short}.`);
+      const countdown = document.getElementById('invitation-countdown');
+      if (countdown && config.meta && config.meta.premiereDate) countdown.dataset.target = config.meta.premiereDate;
+      const countdownNote = document.getElementById('countdown-note');
+      if (countdownNote) {
+        const tag = (config.couple && config.couple.hashtag) || '';
+        countdownNote.textContent = `Menuju hari bahagia ${groom.short} & ${bride.short}${tag ? ` ${tag}` : ''}`;
+      }
       setText('#inv-opening-heading', sections.openingTitle);
       setText('#invitation-opening-text', sections.openingText);
       setText('#inv-closing-heading', sections.closingTitle);
