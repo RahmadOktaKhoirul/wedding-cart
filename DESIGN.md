@@ -66,7 +66,7 @@ Desktop: area game fleksibel sekitar 840px dan sidebar 260px, gap 24px.
 Tablet: game penuh, perjalanan di bawah.
 - Mobile 375px: satu kolom, canvas mempertahankan rasio 16:9, gambar tampil utuh di atas dialog atau kartu cerita. Teks dan target sentuh tetap besar. Tidak ada scroll horizontal.
 - Babak lamaran: pada desktop panel percakapan berada di sisi kiri dan Rahmad serta Renata berdiri di sisi kanan. Pada ponsel panel tetap berada di bawah gambar sehingga karakter tidak tertutup.
-- Tampilan babak dinamis: setiap overlay stage memakai `overflow:auto` + `align-items: safe center` (fallback `center` untuk browser lama) — konten panjang menggulir di dalam stage 16:9, tidak pernah terpotong, dan tampilan tetap sama di semua babak. Ponsel potret menampilkan tips **Putar HP** (bisa ditutup, diingat sekali) agar tampilan lebih lega.
+- Tampilan babak dinamis: setiap overlay stage memakai `overflow:auto` + `align-items: safe center` (fallback `center` untuk browser lama) — konten panjang menggulir di dalam stage 16:9, tidak pernah terpotong, dan tampilan tetap sama di semua babak. Ponsel potret menampilkan tips **Putar HP** (bisa ditutup, diingat sekali) agar tampilan lebih lega. Saat bermain di ponsel, header dan panel perjalanan disembunyikan agar game langsung di atas; daftar chat dibatasi `46dvh`; lebar frame mengikuti tinggi viewport (window/lanskap pendek) sehingga game selalu muat tanpa scroll; setiap ganti babak tampilan otomatis kembali ke posisi game bila terlalu jauh ke bawah.
 
 ## Radius
 Satu skala radius: 8px untuk panel, tombol, bubble, dan kartu. Avatar pixel art tetap dibuat dengan kotak tajam sebagai gambar, bukan komponen UI.

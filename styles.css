@@ -189,7 +189,7 @@ button:disabled:active{transform:none}
 .sound-button[aria-pressed=true]{background:var(--sage);border-color:var(--border)}
 .game-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px;align-items:start}
 .play-column{min-width:0}
-.game-frame{background:var(--surface);border:2px solid var(--forest);border-radius:var(--radius);box-shadow:0 4px 0 var(--shadow);overflow:hidden}
+.game-frame{background:var(--surface);border:2px solid var(--forest);border-radius:var(--radius);box-shadow:0 4px 0 var(--shadow);overflow:hidden;max-width:min(100%, calc((100vh - 210px) * 16 / 9));max-width:min(100%, calc((100dvh - 210px) * 16 / 9));margin-inline:auto}
 .frame-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:0 16px;background:var(--forest);color:var(--surface)}
 .frame-tools{display:flex;align-items:center;gap:10px}
 .chapter-label{display:flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.1em;font-weight:800}
@@ -494,6 +494,8 @@ button:disabled:active{transform:none}
   .broadcast-header h1{font-size:25px}
   .broadcast-card{padding:16px}
   .broadcast-grid{grid-template-columns:1fr}
+  body.is-playing .app-header{display:none}
+  body.is-playing .journey-panel{display:none}
   .app-shell{width:calc(100% - 32px);padding-top:18px}
   .app-header{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:12px;margin-bottom:18px}
   .brand-name{font-size:24px}
@@ -531,8 +533,8 @@ button:disabled:active{transform:none}
   .chat-panel,.chat-room-stage .chat-panel{width:100%;max-height:none;overflow:visible;padding:12px;border-width:1px;box-shadow:none;animation:none}
   .room-tag{padding:5px 7px;gap:5px;font-size:12px;box-shadow:none}
   .chat-intro{font-size:14px}
-  .chat-messages{max-height:none;overflow:visible}
-  .chat-response-stage .chat-messages{max-height:none;overflow:visible}
+  .chat-messages,.opening-chat-stage .chat-messages{max-height:46vh;max-height:46dvh;overflow-y:auto}
+  .chat-response-stage .chat-messages{max-height:46vh;max-height:46dvh;overflow-y:auto}
   .message-bubble{font-size:14px}
   .chat-choices .choice-button{font-size:14px}
   .intro-card{width:100%;padding:18px;border-width:1px;box-shadow:none;animation:none}
@@ -592,6 +594,11 @@ button:disabled:active{transform:none}
   .memory-card p{font-size:12px}
   .pause-overlay{position:relative;inset:auto;background:var(--surface);padding:0}
   .pause-card{width:100%;border:0;box-shadow:none;padding:22px}
+}
+@media (max-height:620px) and (min-width:701px){
+  body.is-playing .app-header{display:none}
+  body.is-playing .journey-panel{display:none}
+  .game-frame{max-width:calc((100vh - 108px) * 16 / 9);max-width:calc((100dvh - 108px) * 16 / 9);margin-inline:auto}
 }
 @media(pointer:coarse) and (min-width:701px){.touch-controls:not([hidden]){display:flex}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.primary-button:hover{transform:none}}

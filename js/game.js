@@ -356,9 +356,15 @@
       this.renderHud();
       this.renderControls();
       this.renderJourney();
+      document.body.classList.toggle('is-playing', this.mode === 'playing');
     }
 
     renderStage() {
+      if (this._anchorPhase !== undefined && this._anchorPhase !== this.phase) {
+        const frameTop = this.stage.getBoundingClientRect().top;
+        if (frameTop < -8) window.scrollTo({ top: window.scrollY + frameTop - 8, behavior: this.reducedMotion ? 'auto' : 'smooth' });
+      }
+      this._anchorPhase = this.phase;
       this.hint.hidden = true;
       this.overlay.innerHTML = '';
       this.hud.innerHTML = '';

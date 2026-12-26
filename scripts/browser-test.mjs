@@ -526,6 +526,9 @@ try {
   assert.equal(await mobile.locator('#rotate-tip').isVisible(), true, 'Tips putar HP tampil di ponsel potret');
   await mobile.locator('#rotate-tip-close').click();
   await mobile.locator('#rotate-tip').waitFor({ state: 'hidden' });
+  assert.equal(await mobile.evaluate(() => getComputedStyle(document.querySelector('.app-header')).display), 'none', 'Header disembunyikan saat bermain di ponsel');
+  assert.equal(await mobile.evaluate(() => getComputedStyle(document.querySelector('.journey-panel')).display), 'none', 'Panel perjalanan disembunyikan saat bermain di ponsel');
+  assert.equal(await mobile.evaluate(() => getComputedStyle(document.querySelector('.chat-messages')).overflowY), 'auto', 'Daftar chat dibatasi agar halaman tidak panjang');
   await screenshot(mobile, 'chat-mobile');
   await noOverflow(mobile);
   await assertChatRooms(mobile);
